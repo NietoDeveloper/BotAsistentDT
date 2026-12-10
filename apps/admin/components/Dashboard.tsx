@@ -8,13 +8,7 @@ type Tab = 'config' | 'versions' | 'skills';
 
 const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-40';
 
-export default function Dashboard() {
-  const [authed, setAuthed] = useState<boolean | null>(null);
-  useEffect(() => { call('v1/
-}
-useState<SkillRow[]>([]);
-  const [editor, setEdi ); setSkills(s.skills);
-    const active = v.versions.find((x) => x.status === 'active');
+export default functiions.find((x) => x.status === 'active');
     setEditor((cur) => cur || JSON.stringify(active?.config ?? {}, null, 2));
   }, []);
   useEffect(() => { void load(); }, [load]);
