@@ -10,12 +10,7 @@ const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline fo
 
 export default function Dashboard() {
   const [authed, setAuthed] = useState<boolean | null>(null);
-  useEffect(() => { call('v1/admin/config/active').then(() => setAuthed(true)).catch(() => setAuthed(false)); }, []);
-  if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
-  return authed ? <Panel o18vh] w-[min(380px,92vw)]">
-      <h1 className="text-2xl fonName="mt-8 space-y-4">
-        <label className="block text-sm">Correo
-          <input type="emai
+  useEffect(() => { call('v1/
 }
 useState<SkillRow[]>([]);
   const [editor, setEdi useState<{ ok: boolean; text: string } | null>(null);
