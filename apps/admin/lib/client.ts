@@ -1,1 +1,1 @@
-export class ApiError extends Err
+export class ApiError extends Er
