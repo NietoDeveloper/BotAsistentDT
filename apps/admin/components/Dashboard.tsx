@@ -22,10 +22,7 @@ useState<SkillRow[]>([]);
   const run = async (fn: () => Promise<unknown>, ok: string) => {
     try { await fn(); setMsg({ ok: true, text: ok }); await load(); }
     catch (e) {
-      const d = e instanceof ApiError && e.details ? ` — ${JSON.stringify(e.details).slice(0, 400)}` : '';
-      setMsg({ ok: false, text: `${e instanceof Error ? e.message : 'Error'}${d}` });
-    }
-  };
+      const d = e instanceof Api
   const saveDraft = () => {
     let parsed: unknown;
     try { parsed = JSON.parse(editor); } catch { return setMsg({ ok: false, text: 'El JSON no es válido.' }); }
