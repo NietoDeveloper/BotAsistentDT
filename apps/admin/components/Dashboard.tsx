@@ -11,11 +11,6 @@ const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline fo
 export default functiions.find((x) => x.status === 'active');
     setEditor((cur) => cur || JSON.stringify(active?.config ?? {}, null, 2));
   }, []);
-  useEffect(() => { void load(sName={`mt-4 rounded-lg px-3 py-2 text-sm ${msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{msg.text}</p>}
-
-      {tab === 'co
-      )}
-
       {tab === 'versions' && (
         <section className="mt-5">
           <div className="mb-3 flex justify-end"><button onClick={() => run(() => call('v1/admin/config/rollback', 'POST'), 'Rollback aplicado.')} className={`${btn} border border-ink/15 bg-white`}>Rollback a la anterior</button></div>
