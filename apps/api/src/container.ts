@@ -1,12 +1,13 @@
 import type { FastifyBaseLogger } from 'fastify';
-import type { Env } from '@maria/config';
-import { createModelRegistry } from '@maria/ai';
+import type { Env } from '@bot/config';
+import { createModelRegistry } from '@bot/ai';
 import {
   ConfigService, InMemoryConfigRepository, InMemoryKV, InMemoryLongTerm, InMemoryShortTerm,
   MemoryService, Orchestrator, SkillRegistry, type ConfigRepository, type KeyValueStore, type LongTermPort, type ShortTermPort,
-} from '@maria/core';
-import { MongoConfigRepository, MongoLongTerm, RedisKV, RedisShortTerm, connectMongo, createRedis } from '@maria/database';
-import { defaultSkills } from '@maria/skills';
+} from '@bot/core';
+import { MongoConfigRepository, MongoLongTerm, RedisKV, RedisShortTerm, connectMongo, createRedis } from '@bot/database';
+import { CppEngine, ComputeService, PythonEngine, type Engine } from '@bot/engines';
+import { defaultSkills } from '@bot/skills';
 import type { Redis } from 'ioredis';
 import type { AppDeps } from './app';
 import { AuthService } from './services/auth';
@@ -45,7 +46,17 @@ export async function buildDeps(env: Env, log: FastifyBaseLogger): Promise<{ dep
   const models = createModelRegistry({ gemini: env.GEMINI_API_KEY, xai: env.XAI_API_KEY, anthropic: env.ANTHROPIC_API_KEY });
   log.info({ providers: models.list() }, 'proveedores de IA registrados');
 
-  const orchestrator = new Orchestrator({ config: configService, models, skills, memory: new MemoryService(short, long), logger: log });
+  // Motores de cómputo C++ / Python (opcionales). El orden lo define ENGINE_ORDER.
+  const available: Record<string, Engine | undefined> = {
+    cpp: env.ENGINE_CPP_BIN ? new CppEngine({ command: env.ENGINE_CPP_BIN, logger: log }) : undefined,
+    python: env.ENGINE_PYTHON_URL && env.ENGINE_SECRET ? new PythonEngine({ baseUrl: env.ENGINE_PYTHON_URL, secret: env.ENGINE_SECRET, logger: log }) : undefined,
+  };
+  const engines = env.ENGINE_ORDER.split(',').map((n) => available[n.trim()]).filter((e): e is Engine => !!e);
+  const compute = engines.length ? new ComputeService(engines, log) : undefined;
+  if (compute) closers.push(() => compute.close());
+  log.info({ engines: engines.map((e) => e.name) }, 'motores de cómputo');
+
+  const orchestrator = new Orchestrator({ config: configService, models, skills, memory: new MemoryService(short, long), compute, logger: log });
   const auth = new AuthService(env, kv);
   return { deps: { env, orchestrator, configService, skills, kv, auth, redis, probes }, close: async () => { await Promise.allSettled(closers.map((c) => c())); } };
 }

@@ -8,6 +8,6 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   // Los paquetes internos (TS fuente) se empaquetan; las dependencias externas quedan en node_modules.
-  noExternal: [/^@maria\//],
+  noExternal: [/^@bot\//],
   external: ['mongodb', 'ioredis', 'pino', 'fastify'],
 });

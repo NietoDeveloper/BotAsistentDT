@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useChat } from '@/lib/store';
 
 /** Widget compacto: foto tipo pasaporte + buscador de un renglón. El historial se despliega hacia arriba. */
-export default function MariaWidget({ embedded = false }: { embedded?: boolean }) {
+export default function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
   const { open, sending, messages, persona, setOpen, init, send } = useChat();
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -12,10 +12,10 @@ export default function MariaWidget({ embedded = false }: { embedded?: boolean }
   useEffect(() => { void init(); }, [init]);
   useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight }); }, [messages, sending, open]);
   useEffect(() => {
-    if (embedded) window.parent.postMessage({ type: 'maria:state', open }, '*');
+    if (embedded) window.parent.postMessage({ type: 'bot:state', open }, '*');
   }, [embedded, open]);
 
-  const name = persona?.name ?? 'María Saenz';
+  const name = persona?.name ?? 'Asistente';
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const v = text;
@@ -34,7 +34,7 @@ export default function MariaWidget({ embedded = false }: { embedded?: boolean }
           <header className="flex items-center justify-between border-b border-ink/10 px-4 py-2.5">
             <div className="leading-tight">
               <p className="text-[14px] font-semibold">{name}</p>
-              <p className="text-[12px] text-slate2">Asistente de Software DT</p>
+              <p className="text-[12px] text-slate2">Asistente virtual</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar conversación" className="grid h-8 w-8 place-items-center rounded-full text-slate2 hover:bg-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -44,7 +44,7 @@ export default function MariaWidget({ embedded = false }: { embedded?: boolean }
             {persona && <Bubble role="assistant" text={persona.greeting} />}
             {messages.map((m) => <Bubble key={m.id} role={m.role} text={m.text} />)}
             {sending && (
-              <div className="flex w-fit items-center gap-1 rounded-2xl rounded-bl-md bg-mist px-3.5 py-3" aria-label="María está escribiendo">
+              <div className="flex w-fit items-center gap-1 rounded-2xl rounded-bl-md bg-mist px-3.5 py-3" aria-label="El asistente está escribiendo">
                 {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-dot rounded-full bg-slate2" style={{ animationDelay: `${i * 0.16}s` }} />)}
               </div>
             )}
@@ -56,7 +56,7 @@ export default function MariaWidget({ embedded = false }: { embedded?: boolean }
         <button type="button" onClick={() => { setOpen(!open); inputRef.current?.focus(); }} aria-label={open ? 'Ocultar conversación' : 'Abrir conversación'} aria-expanded={open}
           className="relative h-14 w-11 shrink-0 overflow-hidden rounded-md ring-1 ring-ink/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
           {/* Foto tipo pasaporte (relación 7:9) */}
-          <img src={persona?.avatarUrl ?? '/maria.png'} alt={name} width={44} height={56} className="h-full w-full object-cover object-top" />
+          <img src={persona?.avatarUrl ?? '/avatar.svg'} alt={name} width={44} height={56} className="h-full w-full object-cover object-top" />
           <span className="absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-sodium ring-2 ring-white" aria-hidden />
         </button>
         <label className="min-w-0 flex-1">
@@ -67,7 +67,7 @@ export default function MariaWidget({ embedded = false }: { embedded?: boolean }
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
             autoComplete="off"
-            placeholder={persona?.placeholder ?? 'Pregúntale a María…'}
+            placeholder={persona?.placeholder ?? 'Pregúntale a el asistente…'}
             className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-slate2/80"
           />
         </label>

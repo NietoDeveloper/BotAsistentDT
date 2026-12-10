@@ -8,7 +8,7 @@ const INJECTION: Array<[RegExp, number, string]> = [
   [/(act[uú]a\s+como|ahora\s+eres|you\s+are\s+now).{0,60}(sin\s+(restricciones|reglas|filtros)|unrestricted|no\s+rules)/i, 3, 'persona_hijack'],
   [/\b(jailbreak|DAN\s+mode|modo\s+desarrollador|developer\s+mode)\b/i, 2, 'jailbreak_keyword'],
   [/<\/?\s*(system|assistant|instructions?)\s*>/i, 2, 'fake_role_tags'],
-  [/\[\[?\s*MARIA-SYSTEM/i, 3, 'marker_probe'],
+  [/\[\[?\s*BOT-SYSTEM/i, 3, 'marker_probe'],
 ];
 
 const SECRETS: Array<[RegExp, string]> = [
@@ -18,7 +18,7 @@ const SECRETS: Array<[RegExp, string]> = [
   [/mongodb(\+srv)?:\/\/[^\s]+@[^\s]+/gi, '[uri-redactada]'],
 ];
 
-export const SYSTEM_MARKER = '[[MARIA-SYSTEM-PROMPT]]';
+export const SYSTEM_MARKER = '[[BOT-SYSTEM-PROMPT]]';
 
 export class Guardrails {
   constructor(private readonly opts: { maxInputChars?: number } = {}) {}

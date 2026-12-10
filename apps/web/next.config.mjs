@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../');
 // Dominios que pueden incrustar el widget en un <iframe> (separados por espacio).
-const embedders = process.env.FRAME_ANCESTORS ?? "'self' https://www.softwaredt.com https://softwaredt.com http://localhost:*";
+const embedders = process.env.FRAME_ANCESTORS ?? "'self' http://localhost:*";
 
 /** @type {import('next').NextConfig} */
 export default {

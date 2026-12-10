@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import type { ChatMessage, GenerateResult, ModelRegistry } from '@maria/ai';
-import { AppError, type BotConfig, type Channel } from '@maria/shared';
+import type { ChatMessage, GenerateResult, ModelRegistry } from '@bot/ai';
+import { AppError, type BotConfig, type Channel } from '@bot/shared';
 import { Guardrails, type Verdict } from '../guardrails';
+import type { ComputePort } from '../compute';
 import type { Logger } from '../logger';
 import type { MemoryScope, MemoryService } from '../memory';
 import { buildSystemPrompt, pick } from '../personality';
@@ -36,6 +37,7 @@ export interface OrchestratorDeps {
   skills: SkillRegistry;
   memory: MemoryService;
   guardrails?: Guardrails;
+  compute?: ComputePort;
   logger: Logger;
 }
 
@@ -48,7 +50,7 @@ export class Orchestrator {
   private readonly runner: SkillRunner;
   constructor(private readonly d: OrchestratorDeps) {
     this.guard = d.guardrails ?? new Guardrails();
-    this.runner = new SkillRunner(d.memory);
+    this.runner = new SkillRunner(d.memory, d.compute);
   }
 
   async handle(input: TurnInput): Promise<TurnOutput> {

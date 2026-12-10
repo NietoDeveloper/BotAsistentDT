@@ -7,3 +7,13 @@ dist
 !.env.example
 coverage
 *.log
+
+# Motores
+engines/cpp/build*/
+__pycache__/
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/

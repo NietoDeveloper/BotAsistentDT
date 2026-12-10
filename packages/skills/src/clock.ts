@@ -1,4 +1,4 @@
-import type { Skill } from '@maria/core';
+import type { Skill } from '@bot/core';
 
 export const clockSkill: Skill = {
   id: 'clock',
@@ -8,7 +8,7 @@ export const clockSkill: Skill = {
   permissions: [],
   match: ({ text }) => (/(qu[eé]\s+hora\s+es|qu[eé]\s+d[ií]a\s+es|fecha\s+de\s+hoy|hora\s+actual)/i.test(text) ? 0.95 : 0),
   async run({ params, now }) {
-    const timeZone = typeof params.timezone === 'string' ? params.timezone : 'America/Bogota';
+    const timeZone = typeof params.timezone === 'string' ? params.timezone : 'UTC';
     const d = now();
     const fecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'full', timeZone }).format(d);
     const hora = new Intl.DateTimeFormat('es-CO', { timeStyle: 'short', timeZone }).format(d);

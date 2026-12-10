@@ -1,7 +1,12 @@
 name: ci
-on: [push, pull_request]
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+
 jobs:
-  verify:
+  node:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -10,5 +15,67 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm --filter @maria/core --filter @maria/api test
+      - run: pnpm test
       - run: pnpm build
+      - run: pnpm audit --prod --audit-level high
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release (-Werror) + pruebas
+        run: |
+          cmake -S engines/cpp -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: AddressSanitizer + UBSan
+        run: |
+          cmake -S engines/cpp -B build-asan -DCMAKE_BUILD_TYPE=Debug -DENGINE_SANITIZE=ON
+          cmake --build build-asan -j
+          ctest --test-dir build-asan --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with: { name: bot-engine, path: build/bot-engine }
+
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ["3.11", "3.12", "3.13"] } }
+    defaults: { run: { working-directory: engines/python } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e '.[dev]'
+      - run: ruff check . && ruff format --check .
+      - run: mypy
+      - run: pytest
+
+  engines-differential:
+    needs: [cpp]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: bot-engine, path: bin }
+      - run: chmod +x bin/bot-engine && pip install -e engines/python
+      - run: python engines/tests/differential.py bin/bot-engine 3000
+
+  integration:
+    needs: [cpp]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: bot-engine, path: bin }
+      - run: chmod +x bin/bot-engine && pip install -e engines/python && pnpm install --frozen-lockfile
+      - name: Clientes TypeScript contra los motores reales
+        env: { ENGINE_SECRET: "integration-secret-integration-secret-0000" }
+        run: |
+          ENGINE_HOST=127.0.0.1 ENGINE_PORT=8111 python -m botengine & sleep 2
+          ENGINE_CPP_BIN=$PWD/bin/bot-engine ENGINE_PY_URL=http://127.0.0.1:8111 pnpm --filter @bot/engines --filter @bot/api test

@@ -2,17 +2,17 @@
  * ESQUELETO v1 — procesa trabajos en background vía BullMQ (Redis).
  * Hoy solo registra "system.ping". Aquí vivirán (v1.1+):
  *   - memory.summarize  → resumir conversaciones largas hacia memoria persistente
- *   - dt.sync           → sincronizar datos desde Software DT / Digital Twin DT / Radar Drones DT
+ *   - dt.sync           → sincronizar datos desde tus sistemas internos
  *   - dt.python-job / dt.cpp-job → delegar cargas pesadas (visión, radar) a servicios Python/C++
  * Agregar un job = añadir una función a `handlers`.
  */
 import { Worker, type Job } from 'bullmq';
 import { Redis } from 'ioredis';
 import { pino } from 'pino';
-import { loadEnv } from '@maria/config';
+import { loadEnv } from '@bot/config';
 
 const env = loadEnv();
-const log = pino({ level: env.LOG_LEVEL, base: { service: 'maria-worker' } });
+const log = pino({ level: env.LOG_LEVEL, base: { service: 'bot-worker' } });
 
 if (!env.REDIS_URL) {
   log.warn('REDIS_URL no definida: el worker no tiene cola que procesar. Saliendo.');
@@ -26,7 +26,7 @@ const handlers: Record<string, Handler> = {
 
 const connection = new Redis(env.REDIS_URL, { maxRetriesPerRequest: null });
 const worker = new Worker(
-  'maria-jobs',
+  'bot-jobs',
   async (job) => {
     const h = handlers[job.name];
     if (!h) throw new Error(`Job desconocido: ${job.name}`);

@@ -1,4 +1,4 @@
-import { AppError, BotConfigSchema, DEFAULT_BOT_CONFIG, notFound, type BotConfig, type ConfigVersion } from '@maria/shared';
+import { AppError, BotConfigSchema, DEFAULT_BOT_CONFIG, notFound, type BotConfig, type ConfigVersion } from '@bot/shared';
 
 export interface ConfigRepository {
   list(): Promise<ConfigVersion[]>;

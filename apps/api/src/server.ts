@@ -1,12 +1,12 @@
 import { pino } from 'pino';
-import { loadEnv } from '@maria/config';
+import { loadEnv } from '@bot/config';
 import { buildApp } from './app';
 import { buildDeps } from './container';
 
 const env = loadEnv();
 const log = pino({
   level: env.LOG_LEVEL,
-  base: { service: 'maria-api' },
+  base: { service: 'bot-api' },
   redact: { paths: ['req.headers.authorization', 'req.headers.cookie', '*.password', '*.refreshToken', '*.accessToken'], censor: '[redacted]' },
 });
 

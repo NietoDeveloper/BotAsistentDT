@@ -1,4 +1,4 @@
-import type { Personality } from '@maria/shared';
+import type { Personality } from '@bot/shared';
 import { SYSTEM_MARKER } from '../guardrails';
 
 const level = (v: number, low: string, mid: string, high: string) => (v < 0.34 ? low : v < 0.67 ? mid : high);

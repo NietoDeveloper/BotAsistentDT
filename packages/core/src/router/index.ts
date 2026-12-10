@@ -1,4 +1,4 @@
-import type { BotConfig, Channel } from '@maria/shared';
+import type { BotConfig, Channel } from '@bot/shared';
 
 export type Complexity = 'low' | 'medium' | 'high';
 

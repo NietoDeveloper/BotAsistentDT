@@ -1,3 +1,4 @@
+export * from './compute';
 export * from './kv';
 export * from './logger';
 export * from './guardrails';

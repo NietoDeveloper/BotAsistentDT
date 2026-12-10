@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { FastifyPluginAsync } from 'fastify';
-import { webAdapter } from '@maria/adapters';
-import { ChatRequestSchema, type ChatResponse } from '@maria/shared';
+import { webAdapter } from '@bot/adapters';
+import { ChatRequestSchema, type ChatResponse } from '@bot/shared';
 import type { AppDeps } from '../app';
 
 const TRACE = /^[\w-]{8,64}$/;

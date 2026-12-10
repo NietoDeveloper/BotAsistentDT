@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { LoginSchema, RefreshSchema, unauthorized } from '@maria/shared';
+import { LoginSchema, RefreshSchema, unauthorized } from '@bot/shared';
 import type { AppDeps } from '../app';
 
 export const authRoutes = (deps: AppDeps): FastifyPluginAsync => async (app) => {

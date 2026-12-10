@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { MongoClient, type Db } from 'mongodb';
-import type { ConfigRepository, Fact, LongTermPort, MemoryScope } from '@maria/core';
-import type { ConfigVersion } from '@maria/shared';
+import type { ConfigRepository, Fact, LongTermPort, MemoryScope } from '@bot/core';
+import type { ConfigVersion } from '@bot/shared';
 
 export async function connectMongo(uri: string, dbName: string): Promise<{ client: MongoClient; db: Db }> {
   const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });

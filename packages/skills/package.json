@@ -1,5 +1,5 @@
 {
-  "name": "@maria/skills",
+  "name": "@bot/skills",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,6 @@
   "types": "./src/index.ts",
   "exports": { ".": "./src/index.ts" },
   "scripts": { "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@maria/core": "workspace:*" },
+  "dependencies": { "@bot/core": "workspace:*", "@bot/shared": "workspace:*" },
   "devDependencies": { "@types/node": "^22.9.0", "typescript": "^5.6.3" }
 }

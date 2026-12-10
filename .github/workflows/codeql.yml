@@ -1,0 +1,17 @@
+name: codeql
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions: { contents: read, security-events: write }
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { language: [javascript-typescript, python, c-cpp] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with: { languages: "${{ matrix.language }}", build-mode: "${{ matrix.language == 'c-cpp' && 'manual' || 'none' }}" }
+      - if: matrix.language == 'c-cpp'
+        run: cmake -S engines/cpp -B build -DENGINE_BUILD_TESTS=OFF && cmake --build build -j
+      - uses: github/codeql-action/analyze@v3

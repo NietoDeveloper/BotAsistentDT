@@ -22,13 +22,13 @@ function Login({ onOk }: { onOk: () => void }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr('');
-    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'maria-admin' }, body: JSON.stringify({ email, password }) });
+    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
     if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Correo o clave incorrectos.');
   };
   return (
     <main className="mx-auto mt-[18vh] w-[min(380px,92vw)]">
-      <h1 className="text-2xl font-semibold">Panel de María</h1>
-      <p className="mt-1 text-slate2">Acceso para administradores de Software DT.</p>
+      <h1 className="text-2xl font-semibold">Panel del asistente</h1>
+      <p className="mt-1 text-slate2">Acceso para administradores.</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         <label className="block text-sm">Correo
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" className="mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 outline-none focus:border-ink" />
@@ -71,12 +71,12 @@ function Panel({ onLogout }: { onLogout: () => void }) {
     try { parsed = JSON.parse(editor); } catch { return setMsg({ ok: false, text: 'El JSON no es válido.' }); }
     void run(() => call('v1/admin/config/draft', 'POST', { config: parsed, note }), 'Borrador guardado. Actívalo en Versiones.');
   };
-  const logout = async () => { await fetch('/api/auth/logout', { method: 'POST', headers: { 'x-requested-with': 'maria-admin' } }); onLogout(); };
+  const logout = async () => { await fetch('/api/auth/logout', { method: 'POST', headers: { 'x-requested-with': 'bot-admin' } }); onLogout(); };
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-8">
       <header className="flex items-center justify-between">
-        <div><h1 className="text-xl font-semibold">Panel de María</h1><p className="text-sm text-slate2">Versión activa: v{versions.find((v) => v.status === 'active')?.version ?? '—'}</p></div>
+        <div><h1 className="text-xl font-semibold">Panel del asistente</h1><p className="text-sm text-slate2">Versión activa: v{versions.find((v) => v.status === 'active')?.version ?? '—'}</p></div>
         <button onClick={logout} className={`${btn} border border-ink/15 bg-white`}>Salir</button>
       </header>
       <nav className="mt-6 flex gap-1 border-b border-ink/10" aria-label="Secciones">

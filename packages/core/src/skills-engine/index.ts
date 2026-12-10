@@ -1,7 +1,8 @@
-import { AppError, forbidden, type BotConfig, type Channel } from '@maria/shared';
+import { AppError, forbidden, type BotConfig, type Channel } from '@bot/shared';
+import type { ComputePort } from '../compute';
 import type { Fact, MemoryService, MemoryScope } from '../memory';
 
-export type SkillPermission = 'memory:read' | 'memory:write' | 'dt:read';
+export type SkillPermission = 'memory:read' | 'memory:write' | 'data:read' | 'engine:compute';
 
 export interface SkillInput { text: string; locale: string; channel: Channel }
 export interface SkillMemory {
@@ -13,6 +14,8 @@ export interface SkillContext {
   input: SkillInput;
   params: Record<string, unknown>;
   memory: SkillMemory;
+  /** Motores de cálculo. Solo disponible con el permiso `engine:compute`. */
+  compute: ComputePort;
   now: () => Date;
   signal: AbortSignal;
 }
@@ -54,7 +57,7 @@ export class SkillRegistry {
 
 /** Ejecuta skills con memoria acotada por permisos y timeout duro (sandbox conceptual). */
 export class SkillRunner {
-  constructor(private readonly memory: MemoryService) {}
+  constructor(private readonly memory: MemoryService, private readonly computePort?: ComputePort) {}
 
   async run(skill: Skill, input: SkillInput, config: BotConfig, scope: MemoryScope): Promise<SkillResult> {
     const has = (p: SkillPermission) => skill.permissions.includes(p);
@@ -73,6 +76,13 @@ export class SkillRunner {
         return this.memory.long.deleteFacts(who);
       },
     };
+    const compute: ComputePort = {
+      call: async (op, values, params) => {
+        if (!has('engine:compute')) throw forbidden(`La skill ${skill.id} no tiene engine:compute`);
+        if (!this.computePort) throw new AppError('engine_unavailable', 'Motor de cálculo no configurado', 503);
+        return this.computePort.call(op, values, params);
+      },
+    };
     const ctrl = new AbortController();
     const timeoutMs = config.limits.skillTimeoutMs;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -81,7 +91,7 @@ export class SkillRunner {
     });
     try {
       return await Promise.race([
-        skill.run({ input, params: config.skills[skill.id]?.params ?? {}, memory: facade, now: () => new Date(), signal: ctrl.signal }),
+        skill.run({ input, params: config.skills[skill.id]?.params ?? {}, memory: facade, compute, now: () => new Date(), signal: ctrl.signal }),
         timeout,
       ]);
     } finally {

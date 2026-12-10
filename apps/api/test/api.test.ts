@@ -1,5 +1,5 @@
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
-import { loadEnv } from '@maria/config';
+import { loadEnv } from '@bot/config';
 import { buildDeps } from '../src/container';
 import { buildApp } from '../src/app';
 
@@ -29,7 +29,7 @@ describe('API', () => {
   });
 
   it('POST /v1/chat responde y crea sesión', async () => {
-    const r = await app.inject({ method: 'POST', url: '/v1/chat', payload: { message: 'Hola María' } });
+    const r = await app.inject({ method: 'POST', url: '/v1/chat', payload: { message: 'Hola' } });
     expect(r.statusCode).toBe(200);
     const b = r.json();
     expect(b.reply).toBeTruthy();
@@ -43,14 +43,14 @@ describe('API', () => {
     expect(r.json().error.code).toBe('bad_request');
   });
 
-  it('skill de dominio: Software DT', async () => {
-    const r = await app.inject({ method: 'POST', url: '/v1/chat', payload: { message: '¿Qué es Digital Twin DT?' } });
-    expect(r.json().meta.skillId).toBe('software-dt');
+  it('skill de dominio: knowledge', async () => {
+    const r = await app.inject({ method: 'POST', url: '/v1/chat', payload: { message: '¿Qué productos ofrecen?' } });
+    expect(r.json().meta.skillId).toBe('knowledge');
   });
 
   it('persona pública', async () => {
     const r = await app.inject({ url: '/v1/public/persona' });
-    expect(r.json().name).toBe('María Saenz');
+    expect(r.json().name).toBe('Asistente');
   });
 
   it('admin exige JWT', async () => {
@@ -85,5 +85,18 @@ describe('API', () => {
     expect(a.statusCode).toBe(200);
     const b = await app.inject({ method: 'POST', url: '/v1/auth/refresh', payload: { refreshToken } });
     expect(b.statusCode).toBe(401);
+  });
+});
+
+import { describe as d2, it as i2, expect as e2 } from 'vitest';
+
+d2.skipIf(!process.env.ENGINE_CPP_BIN)('analytics con el motor C++ real', () => {
+  i2('analiza una serie y detecta el valor atípico', async () => {
+    const built = await buildDeps({ ...env, ENGINE_CPP_BIN: process.env.ENGINE_CPP_BIN! }, quiet);
+    const a = await buildApp(built.deps, quiet);
+    const r = await a.inject({ method: 'POST', url: '/v1/chat', payload: { message: 'analiza 10 12 11 13 95 12' } });
+    e2(r.json().meta.skillId).toBe('analytics');
+    e2(r.json().reply).toContain('posición 5');
+    await a.close(); await built.close();
   });
 });

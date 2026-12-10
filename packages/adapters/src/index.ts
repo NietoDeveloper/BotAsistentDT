@@ -1,4 +1,4 @@
-import type { Channel, ChatRequest, ChatResponse } from '@maria/shared';
+import type { Channel, ChatRequest, ChatResponse } from '@bot/shared';
 
 /** Mensaje normalizado: todo canal lo convierte a esto antes de entrar al core. */
 export interface InboundMessage {
@@ -25,7 +25,7 @@ export const webAdapter: ChannelAdapter<ChatRequest, { reply: string; sessionId:
     channel: raw.channel,
     locale: raw.locale,
     mode: raw.mode,
-    orgId: ctx.orgId ?? 'softwaredt',
+    orgId: ctx.orgId ?? 'default',
     userId: ctx.externalUserId ?? `anon:${ctx.sessionId}`,
     sessionId: ctx.sessionId,
   }),

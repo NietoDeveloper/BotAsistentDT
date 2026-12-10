@@ -15,8 +15,22 @@ services:
       MONGODB_URI: mongodb://mongo:27017
       REDIS_URL: redis://redis:6379
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001
+      ENGINE_PYTHON_URL: http://engine-python:8100
+      ENGINE_SECRET: ${ENGINE_SECRET:?define ENGINE_SECRET (>= 32 caracteres) en .env}
     ports: ["4000:4000"]
-    depends_on: { mongo: { condition: service_healthy }, redis: { condition: service_healthy } }
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on: { mongo: { condition: service_healthy }, redis: { condition: service_healthy }, engine-python: { condition: service_healthy } }
+  # Motor Python: SIN puerto publicado (solo accesible desde la red interna de compose).
+  engine-python:
+    build: { context: ., dockerfile: docker/Dockerfile.engine-python }
+    environment:
+      ENGINE_SECRET: ${ENGINE_SECRET:?define ENGINE_SECRET (>= 32 caracteres) en .env}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=2)"], interval: 10s, retries: 5 }
   worker:
     build: { context: ., dockerfile: docker/Dockerfile.api, args: { APP: worker } }
     env_file: .env

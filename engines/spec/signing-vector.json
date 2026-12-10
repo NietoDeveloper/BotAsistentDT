@@ -1,0 +1,6 @@
+{
+ "secret": "0123456789abcdef0123456789abcdef",
+ "timestamp": "1700000000",
+ "body": "{\"v\":1,\"id\":\"sig-1\",\"op\":\"series.summary\",\"values\":[1,2,3]}",
+ "signature": "75772c45394029575a1c67e8587ede864b9e474a29da6dd23d418136ebeb6e09"
+}

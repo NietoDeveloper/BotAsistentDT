@@ -1,0 +1,628 @@
+{
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "name": "summary basico",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 5,
+     "min": 1,
+     "max": 5,
+     "mean": 3,
+     "stddev": 1.5811388300841898,
+     "median": 3
+    }
+   }
+  },
+  {
+   "name": "summary un solo valor",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     42
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 1,
+     "min": 42,
+     "max": 42,
+     "mean": 42.0,
+     "stddev": 0.0,
+     "median": 42
+    }
+   }
+  },
+  {
+   "name": "summary cantidad par",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     4,
+     1,
+     3,
+     2
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 4,
+     "min": 1,
+     "max": 4,
+     "mean": 2.5,
+     "stddev": 1.2909944487358056,
+     "median": 2.5
+    }
+   }
+  },
+  {
+   "name": "summary negativos",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     -5,
+     -1,
+     -3
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 3,
+     "min": -5,
+     "max": -1,
+     "mean": -3,
+     "stddev": 2,
+     "median": -3
+    }
+   }
+  },
+  {
+   "name": "summary decimales",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     0.1,
+     0.2,
+     0.3,
+     0.4
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 4,
+     "min": 0.1,
+     "max": 0.4,
+     "mean": 0.25,
+     "stddev": 0.12909944487358055,
+     "median": 0.25
+    }
+   }
+  },
+  {
+   "name": "summary magnitudes grandes",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1000000000000000.0,
+     -1000000000000000.0,
+     0
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "count": 3,
+     "min": -1000000000000000.0,
+     "max": 1000000000000000.0,
+     "mean": 0.0,
+     "stddev": 1000000000000000.0,
+     "median": 0
+    }
+   }
+  },
+  {
+   "name": "anomalies outlier claro",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     100
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "method": "mad",
+     "median": 3,
+     "spread": 1,
+     "anomalies": [
+      {
+       "index": 4,
+       "value": 100,
+       "score": 65.4265
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "anomalies constante",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     5,
+     5,
+     5,
+     5
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "method": "meanad",
+     "median": 5.0,
+     "spread": 0.0,
+     "anomalies": []
+    }
+   }
+  },
+  {
+   "name": "anomalies MAD cero",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     9
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "method": "meanad",
+     "median": 1,
+     "spread": 1.1428571428571428,
+     "anomalies": [
+      {
+       "index": 6,
+       "value": 9,
+       "score": 5.585192537544462
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "anomalies umbral personalizado",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     10
+    ],
+    "params": {
+     "threshold": 1
+    }
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "method": "mad",
+     "median": 3,
+     "spread": 1,
+     "anomalies": [
+      {
+       "index": 0,
+       "value": 1,
+       "score": -1.349
+      },
+      {
+       "index": 4,
+       "value": 10,
+       "score": 4.7215
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "anomalies sin anomalias",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "method": "mad",
+     "median": 12,
+     "spread": 1,
+     "anomalies": []
+    }
+   }
+  },
+  {
+   "name": "ewma alpha 0.5",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     10,
+     20,
+     30
+    ],
+    "params": {
+     "alpha": 0.5
+    }
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "smoothed": [
+      10,
+      15,
+      22.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "ewma alpha por defecto",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "smoothed": [
+      1,
+      1.2999999999999998,
+      1.8099999999999996
+     ]
+    }
+   }
+  },
+  {
+   "name": "ewma alpha 1",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     3,
+     1,
+     2
+    ],
+    "params": {
+     "alpha": 1
+    }
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "smoothed": [
+      3,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "ewma un valor",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     7
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "result": {
+     "smoothed": [
+      7
+     ]
+    }
+   }
+  },
+  {
+   "name": "error values vacio",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": []
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error op desconocida",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.nope",
+    "values": [
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "unsupported_op"
+   }
+  },
+  {
+   "name": "error alpha cero",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     1,
+     2
+    ],
+    "params": {
+     "alpha": 0
+    }
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error alpha mayor a 1",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     1,
+     2
+    ],
+    "params": {
+     "alpha": 1.5
+    }
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error threshold cero",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "params": {
+     "threshold": 0
+    }
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error threshold enorme",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.anomalies",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "params": {
+     "threshold": 1000
+    }
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error params desconocido",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1,
+     2
+    ],
+    "params": {
+     "x": 1
+    }
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error campo extra",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1,
+     2
+    ],
+    "extra_field": 1
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error version 2",
+   "request": {
+    "v": 2,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error id con espacios",
+   "request": {
+    "v": 1,
+    "id": "no valido",
+    "op": "series.summary",
+    "values": [
+     1
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error valor no numerico",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1,
+     "2"
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error valor fuera de rango",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.summary",
+    "values": [
+     1e+16
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error params no objeto",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "op": "series.ewma",
+    "values": [
+     1
+    ],
+    "params": [
+     1
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  },
+  {
+   "name": "error falta op",
+   "request": {
+    "v": 1,
+    "id": "t1",
+    "values": [
+     1
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "code": "bad_request"
+   }
+  }
+ ]
+}

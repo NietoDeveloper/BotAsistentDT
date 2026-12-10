@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
-import type { Env } from '@maria/config';
-import type { KeyValueStore } from '@maria/core';
-import type { Role } from '@maria/shared';
+import type { Env } from '@bot/config';
+import type { KeyValueStore } from '@bot/core';
+import type { Role } from '@bot/shared';
 import { hashPassword, verifyPassword } from './password';
 
 const REFRESH_TTL = 60 * 60 * 24 * 7;

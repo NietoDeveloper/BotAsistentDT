@@ -17,7 +17,7 @@ export async function securityPlugin(app: FastifyInstance, deps: AppDeps) {
     max: 120,
     timeWindow: '1 minute',
     redis: deps.redis,
-    nameSpace: 'maria:rl:',
+    nameSpace: 'bot:rl:',
     // Detrás de Cloudflare/proxy: confía en el header del proxy solo si trustProxy está activo.
     keyGenerator: (req) => req.ip,
   });

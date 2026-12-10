@@ -5,8 +5,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0B1B3A',      // azul del blazer de María
-        mist: '#EEF2F7',     // vidrio de las torres de Bogotá
+        ink: '#0B1B3A',      // azul del blazer de el asistente
+        mist: '#EEF2F7',     // superficie de vidrio
         slate2: '#5A6B85',
         sodium: '#FFC247',   // resplandor cálido del letrero "Software D.T."
       },

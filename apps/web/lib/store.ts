@@ -15,7 +15,7 @@ interface ChatState {
   send: (text: string) => Promise<void>;
 }
 
-const KEY = 'maria:session';
+const KEY = 'bot:session';
 let seq = 0;
 const read = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
 const write = (v: string) => { try { sessionStorage.setItem(KEY, v); } catch { /* storage bloqueado: la sesión vive en memoria */ } };
@@ -31,7 +31,7 @@ export const useChat = create<ChatState>((set, get) => ({
     if (get().persona) return;
     set({ sessionId: read() });
     try { set({ persona: await fetchPersona() }); }
-    catch { set({ persona: { name: 'María Saenz', greeting: 'Hola, soy María de Software DT. ¿En qué te ayudo?', placeholder: 'Pregúntale a María…', avatarUrl: '/maria.png' } }); }
+    catch { set({ persona: { name: 'Asistente', greeting: 'Hola, soy tu asistente. ¿En qué te ayudo?', placeholder: 'Escribe tu pregunta…', avatarUrl: '/avatar.svg' } }); }
   },
   async send(text) {
     const t = text.trim();

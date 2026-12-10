@@ -1,5 +1,5 @@
 {
-  "name": "@maria/worker",
+  "name": "@bot/worker",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,6 +9,6 @@
     "start": "node dist/worker.js",
     "typecheck": "tsc -p tsconfig.json"
   },
-  "dependencies": { "@maria/config": "workspace:*", "bullmq": "^5.30.0", "ioredis": "^5.4.1", "pino": "^9.5.0" },
+  "dependencies": { "@bot/config": "workspace:*", "bullmq": "^5.30.0", "ioredis": "^5.4.1", "pino": "^9.5.0" },
   "devDependencies": { "@types/node": "^22.9.0", "tsup": "^8.3.5", "tsx": "^4.19.2", "typescript": "^5.6.3" }
 }

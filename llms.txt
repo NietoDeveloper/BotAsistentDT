@@ -1,12 +1,15 @@
-# María Saenz — Bot Asistente (Software DT)
-> Monorepo TypeScript (pnpm + Turborepo). Bot conversacional con personalidad configurable, skills, multi-modelo y memoria.
+# Bot Asistente
+> Monorepo TypeScript (pnpm + Turborepo) de un asistente conversacional de código abierto, con motores de cálculo en C++20 y Python.
 
-- [README.md](README.md): visión, arranque, API, variables de entorno, decisiones
+- [README.md](README.md): visión, arranque, API, variables de entorno, motores
 - [AGENTS.md](AGENTS.md): invariantes y recetas para extender
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): flujo, datos, amenazas
+- [engines/spec/PROTOCOL.md](engines/spec/PROTOCOL.md): contrato compute.v1 de los motores
+- [engines/spec/vectors.json](engines/spec/vectors.json): vectores dorados compartidos (C++, Python, TS)
 - [packages/shared/src/schemas.ts](packages/shared/src/schemas.ts): contratos Zod (API y configuración)
 - [packages/core/src/orchestrator/index.ts](packages/core/src/orchestrator/index.ts): pipeline de un turno
-- [packages/core/src/skills-engine/index.ts](packages/core/src/skills-engine/index.ts): contrato de skills
-- [packages/ai/src/providers.ts](packages/ai/src/providers.ts): proveedores de modelos
+- [packages/core/src/skills-engine/index.ts](packages/core/src/skills-engine/index.ts): contrato y permisos de skills
+- [packages/engines/src](packages/engines/src): clientes de motores (timeout, breaker, failover)
+- [engines/cpp/src/protocol.cpp](engines/cpp/src/protocol.cpp): motor C++
+- [engines/python/src/botengine](engines/python/src/botengine): motor Python
 - [apps/api/src/routes](apps/api/src/routes): endpoints HTTP
-- [apps/web/components/MariaWidget.tsx](apps/web/components/MariaWidget.tsx): widget web

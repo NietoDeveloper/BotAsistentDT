@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" role="img" aria-label="Avatar del asistente">
+  <rect width="420" height="540" fill="#DCE4F0"/>
+  <circle cx="210" cy="205" r="82" fill="#0B1B3A"/>
+  <path d="M60 540c0-98 66-168 150-168s150 70 150 168z" fill="#0B1B3A"/>
+  <circle cx="210" cy="205" r="82" fill="none" stroke="#FFC247" stroke-width="6"/>
+</svg>

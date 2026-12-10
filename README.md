@@ -1,198 +1,207 @@
-# María Saenz — Bot Asistente (v1)
+<div align="center">
 
-> Producto de [softwaredt.com](https://www.softwaredt.com) · Monorepo TypeScript · Node 20+ · pnpm + Turborepo
+# 🤖 Bot Asistente
 
-María es un **sistema de razonamiento conversacional** (no un chatbot de plantillas): una personalidad configurable, skills expandibles, multi-modelo con fallback, memoria real y guardrails que envuelven todo el ciclo. La v1 entrega **un núcleo determinista estrecho con contratos estables**, para crecer durante años sin reescribir.
+**Asistente conversacional de código abierto: personalidad configurable, skills con permisos, multi-modelo y motores de cálculo en C++ y Python.**
 
-**¿Eres una persona técnica o un agente/bot?** Lee este README y luego [`AGENTS.md`](./AGENTS.md) (reglas, invariantes y recetas de extensión) y [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) (flujo, datos y amenazas). Índice máquina-legible: [`llms.txt`](./llms.txt).
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Fastify](https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-7-47A248?logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+</div>
+
+> **English TL;DR** — A modular, security-first AI assistant monorepo (pnpm + Turborepo). Fastify API, Next.js widget and admin panel, a deterministic orchestrator with a mandatory guardrails pipeline, permissioned skills, multi-model routing with fallback (Gemini / Grok / Claude / local mock), versioned config (`draft → active → archived`, rollback), and two hardened compute engines — **C++20** (stdio, ASan/UBSan-clean, fuzzed) and **Python** (HMAC-signed HTTP, `mypy --strict`, property-tested) — verified against shared golden vectors and a differential test. Runs fully offline with no API keys. Documentation below is in Spanish; code identifiers are in English.
 
 ---
 
-## 1. Qué incluye la v1 (y qué no)
+## ¿Qué es?
 
-| Incluido y probado | Deliberadamente fuera (v1.1+) |
+Un sistema de razonamiento conversacional pensado para crecer sin reescribir el núcleo:
+
+- 🧠 **Orquestador determinista**: un único camino para cada turno; los *guardrails* siempre envuelven entrada y salida.
+- 🎭 **Personalidad configurable** (identidad, estilo, límites, modos) y **versionada** con rollback.
+- 🧩 **Skills** como plugins con **permisos mínimos** y timeout duro.
+- 🔀 **Multi-modelo** con reglas de enrutamiento y fallback automático (Gemini, Grok, Claude o `mock-bot` local).
+- 💾 **Memoria**: sesión en Redis y hechos persistentes en MongoDB (o en memoria si no los configuras).
+- ⚙️ **Motores C++ y Python** para cómputo pesado, aislados detrás de un contrato (`compute.v1`) y probados de forma cruzada.
+- 💬 **Widget web** de un renglón (se incrusta con una línea de HTML) y **panel admin** seguro.
+
+## Estado de la v1
+
+| Incluido y probado | Fuera de la v1 (ideas para contribuir) |
 |---|---|
-| API Fastify (`/v1/chat`, auth, admin, health) | Streaming SSE |
-| Orquestador con pipeline único + Guardrails | Adapters WhatsApp / Telegram (el contrato ya existe) |
-| Personalidad configurable (modos, estilo, límites) | Memoria de resumen automática (worker) |
-| Skills Engine con permisos + timeout (3 skills de ejemplo) | Integraciones reales con APIs de Software DT / Digital Twin DT / Radar Drones DT |
-| Router multi-modelo (reglas, forzado, fallback) · Gemini, Grok, Claude, Mock | Servicios Python / C++ detrás de colas |
-| Memoria: corto plazo (Redis) + largo plazo (MongoDB) | Tests E2E con Playwright |
-| Config versionada `draft → active → archived` + rollback | Editor visual de la configuración (hoy es JSON validado) |
-| Widget web (foto tipo pasaporte + 1 renglón) + snippet `<script>` | Multi-organización con RBAC por tenant |
-| Panel admin (login seguro, borradores, activar, rollback, skills) | |
-| Docker, compose, CI, logs estructurados | |
+| API Fastify, auth JWT + refresh rotado, RBAC | Streaming SSE |
+| Orquestador + Guardrails + router multi-modelo | Adapters WhatsApp / Telegram (el contrato ya existe) |
+| Memoria Redis + MongoDB, config versionada | Resumen automático de memoria (worker) |
+| Widget (`/embed.js`) y panel admin | Editor visual de configuración (hoy JSON validado) |
+| Motores C++ y Python + cliente con circuit breaker | Más operaciones de cómputo (ver `engines/spec`) |
+| Docker, compose, CI (Node, C++, Python, diferencial, CodeQL) | Gestión de usuarios admin / multi-organización |
 
-Sin ninguna clave configurada **todo corre en local** con el modelo `mock-maria` y almacenamiento en memoria.
-
-## 2. Arranque rápido
+## Arranque rápido
 
 ```bash
 corepack enable                 # activa pnpm (versión fijada en package.json)
 pnpm install
-cp .env.example .env            # opcional: sin claves usa modelo mock y memoria en proceso
+cp .env.example .env            # opcional: sin claves usa el modelo mock y memoria en proceso
 pnpm dev                        # api :4000 · web :3000 · admin :3001
 ```
 
-- Widget de demostración: <http://localhost:3000>
-- Panel admin: <http://localhost:3001> (usuario `ADMIN_EMAIL`, clave `ADMIN_PASSWORD` de tu `.env`)
-- Salud de la API: <http://localhost:4000/health> · dependencias: `/ready`
-- Respuestas reales: define `GEMINI_API_KEY` (modelo por defecto `gemini-2.0-flash`).
+- Widget de demostración: <http://localhost:3000> · Panel admin: <http://localhost:3001> (`ADMIN_EMAIL` / `ADMIN_PASSWORD` de tu `.env`; solo en desarrollo)
+- Respuestas reales de un modelo: define `GEMINI_API_KEY`.
+- Stack completo con Mongo, Redis y motor Python: define `ENGINE_SECRET` (≥ 32 caracteres) y ejecuta `docker compose up --build`.
 
-Stack completo con Mongo + Redis: `docker compose up --build`.
+### Activar los motores de cálculo (opcional)
 
 ```bash
-pnpm typecheck     # TypeScript estricto en todos los paquetes
-pnpm test          # Vitest: núcleo (12) + API (9)
-pnpm build         # compila api, worker, web y admin
+# C++ (requiere cmake ≥ 3.25 y g++/clang++ con C++20; descarga nlohmann/json con hash fijado)
+cmake -S engines/cpp -B engines/cpp/build && cmake --build engines/cpp/build -j
+echo "ENGINE_CPP_BIN=$PWD/engines/cpp/build/bot-engine" >> .env
+
+# Python (≥ 3.11)
+pip install -e engines/python
+ENGINE_SECRET=<32+ caracteres> python -m botengine        # escucha en 127.0.0.1:8100
+# en .env: ENGINE_PYTHON_URL=http://127.0.0.1:8100  y el mismo ENGINE_SECRET
 ```
 
-## 3. Mapa del repositorio
+Pruébalo escribiéndole al bot: **`analiza 10 12 11 13 95 12`** → resumen estadístico + valores atípicos.
+
+## Mapa del repositorio
 
 ```
 bot-asistente/
 ├── apps/
-│   ├── api/        Fastify: rutas, auth JWT, seguridad, cableado (container.ts)
-│   ├── web/        Next.js 15 · widget (components/MariaWidget.tsx) · /embed · public/embed.js
+│   ├── api/        Fastify: rutas, auth, seguridad, cableado (container.ts)
+│   ├── web/        Next.js 15 · widget (AssistantWidget) · /embed · public/embed.js
 │   ├── admin/      Next.js 15 · panel + BFF con cookies httpOnly
 │   └── worker/     BullMQ · ESQUELETO (solo system.ping)
 ├── packages/
-│   ├── shared/     Zod schemas + tipos + errores + DEFAULT_BOT_CONFIG  ← contratos
-│   ├── config/     Carga/validación de variables de entorno
-│   ├── ai/         Capa de abstracción de modelos (Gemini, xAI/Grok, Anthropic, Mock)
-│   ├── core/       El cerebro: guardrails · personality · memory · router · skills-engine · config · orchestrator
-│   ├── skills/     Skills (plugins): memory, clock, software-dt
+│   ├── shared/     Esquemas Zod, tipos, errores, config por defecto  ← contratos
+│   ├── config/     Variables de entorno validadas
+│   ├── ai/         Proveedores de modelos (Gemini, xAI/Grok, Anthropic, Mock)
+│   ├── core/       guardrails · personality · memory · router · skills-engine · config · orchestrator
+│   ├── skills/     memory, clock, knowledge, analytics
+│   ├── engines/    Clientes TS de los motores (C++ stdio, Python HTTP) + circuit breaker + failover
 │   ├── adapters/   Contrato de canales + adapter web
 │   └── database/   Implementaciones MongoDB y Redis de los puertos de core
-├── docker/         Dockerfile.api (api/worker) · Dockerfile.next (web/admin)
-├── docs/           ARCHITECTURE.md
-├── AGENTS.md  llms.txt  docker-compose.yml  turbo.json  .github/workflows/ci.yml
+├── engines/
+│   ├── spec/       PROTOCOL.md · vectors.json · signing-vector.json   ← fuente de verdad
+│   ├── cpp/        Motor C++20 (CMake, tests, sanitizers)
+│   ├── python/     Motor Python (Starlette, mypy strict, pytest + hypothesis)
+│   └── tests/      Prueba diferencial C++ ↔ Python
+├── docker/  docs/  .github/  AGENTS.md  llms.txt  docker-compose.yml  turbo.json
 ```
 
-Regla de dependencias: `shared ← ai, config ← core ← skills, adapters, database ← apps`. **`core` no conoce Mongo, Redis ni Fastify**: solo define puertos (interfaces) que `database` implementa.
+Dependencias: `shared ← ai, config ← core ← skills, engines, adapters, database ← apps`. **`core` no conoce Mongo, Redis, Fastify ni los motores**: define puertos que otros paquetes implementan.
 
-## 4. Cómo funciona un turno de conversación
+## Un turno de conversación
 
 ```
-Cliente (widget / API)
-   │  POST /v1/chat {message, sessionId?}
-   ▼
-apps/api  ── rate limit · helmet · CORS · Zod · requestId/traceId
-   ▼
-Orchestrator.handle()   ← ÚNICO camino; nadie puede saltarse los guardrails
-   1. Config activa (versionada)                   ConfigService
-   2. Guardrails de ENTRADA: normaliza, limita, detecta prompt-injection
-        └─ bloqueado → respuesta en personaje, sin modelo, sin escribir memoria
-   3. Skill determinista (si encaja ≥ 0.6) con permisos + timeout
-        ├─ devuelve `reply`        → respuesta final, SIN llamar al modelo
-        └─ devuelve `modelContext` → datos verificados para que el modelo redacte
-   4. Memoria: historial corto (Redis) + hechos del usuario (MongoDB)
-   5. Personalidad → system prompt determinista
+Cliente → POST /v1/chat → rate limit · helmet · CORS · Zod · requestId/traceId
+  Orchestrator.handle()            ← único camino; nadie se salta los guardrails
+   1. Config activa (versionada)
+   2. Guardrails de ENTRADA (normaliza, limita, detecta prompt-injection) → si bloquea: sin modelo ni memoria
+   3. Skill determinista (match ≥ 0.6) con permisos + timeout
+        ├─ `reply`        → respuesta final, sin modelo
+        └─ `modelContext` → datos verificados para que el modelo redacte
+   4. Memoria: historial corto + hechos del usuario
+   5. Personalidad → prompt de sistema determinista
    6. Router: forzado › regla (skill/complejidad/canal) › preferido › default › fallback
-   7. Modelo (cada candidato con timeout; si falla, el siguiente)
-   8. Guardrails de SALIDA: redacta claves/tokens, bloquea fuga del prompt
-   9. Persistir turno → log estructurado → respuesta
+   7. Modelo (timeout por candidato; si falla, el siguiente)
+   8. Guardrails de SALIDA (redacta claves/tokens, bloquea fuga del prompt)
+   9. Persistir → log estructurado → respuesta
 ```
 
-## 5. API pública
+## Motores de cálculo C++ y Python
+
+Las skills pueden delegar cálculo pesado (`ctx.compute.call(op, values, params)`, permiso `engine:compute`). Ambos motores implementan **el mismo contrato** [`engines/spec/PROTOCOL.md`](./engines/spec/PROTOCOL.md): `series.summary`, `series.anomalies` (z‑score modificado por MAD) y `series.ewma`.
+
+| | C++20 (`engines/cpp`) | Python (`engines/python`) |
+|---|---|---|
+| Transporte | stdio, JSON‑lines (sin red) | HTTP `POST /v1/compute` |
+| Autenticación | proceso hijo del API | HMAC‑SHA256 + marca de tiempo (±30 s) + anti‑replay acotado |
+| Validación | parser estricto: campos desconocidos, tipos, rangos, `NaN/Inf`, profundidad ≤ 8 | idéntica (espejo del C++) |
+| Límites | línea ≤ 4 MiB con resincronización, ≤ 100 000 valores | cuerpo ≤ 4 MiB (también en streaming), concurrencia acotada → `503 busy`, timeout → `504` |
+| Endurecimiento | `-Wall -Wextra -Wconversion … -Werror`, `-fstack-protector-strong`, FORTIFY, PIE + RELRO, sin core dumps, `NO_NEW_PRIVS`, tope de memoria 1 GiB | usuario sin privilegios, sin `/docs`, `mypy --strict`, `ruff` (incl. reglas de seguridad) |
+| Garantías | `handle_line` es `noexcept`, nunca devuelve JSON inválido; resultados siempre finitos | `handle()` nunca lanza; mismas respuestas de error |
+| Pruebas | vectores dorados · límites y entrada hostil · **40 000 líneas mutadas + 5 000 de bytes aleatorios** · propiedades numéricas · **AddressSanitizer + UBSan** | vectores dorados · **Hypothesis** (propiedades y JSON arbitrario) · firma/replay · límites HTTP · timeout/busy |
+
+El cliente TypeScript (`packages/engines`) trata las respuestas como **no confiables**: las valida con Zod, aplica timeout por solicitud (si el C++ se cuelga, **se mata y reinicia**), acota la salida, limita solicitudes en vuelo, reintenta solo errores transitorios con firma nueva, abre un *circuit breaker* ante fallos repetidos y hace *failover* entre motores (`ENGINE_ORDER`).
+
+**Paridad verificada**: los dos motores pasan los mismos 29 vectores y una **prueba diferencial** con 3 000 solicitudes aleatorias (`engines/tests/differential.py`) debe dar 0 diferencias. Si añades una operación: spec → C++ → Python → vectores → cliente TS (ver [`AGENTS.md`](./AGENTS.md)).
+
+## API
 
 | Método | Ruta | Auth | Descripción |
 |---|---|---|---|
 | POST | `/v1/chat` | — (30/min/IP) | `{message, sessionId?, channel?, mode?, locale?}` → `{reply, sessionId, requestId, meta}` |
-| GET | `/v1/public/persona` | — | Nombre, saludo, placeholder y avatar para el widget |
+| GET | `/v1/public/persona` | — | Nombre, saludo, placeholder y avatar del widget |
 | GET | `/health` · `/ready` | — | Liveness · estado de Mongo/Redis |
-| POST | `/v1/auth/login` | — (5/min) | `{email, password}` → access (15 min) + refresh (7 d, rota en cada uso) |
-| POST | `/v1/auth/refresh` · `/logout` | refresh token | Rotación de un solo uso |
+| POST | `/v1/auth/login` · `/refresh` · `/logout` | — | Access 15 min + refresh de un solo uso |
 | GET | `/v1/admin/config/active` · `/versions` · `/skills` | admin/editor/viewer | Lectura |
-| POST | `/v1/admin/config/draft` | admin/editor | Guarda borrador (valida con Zod + reglas semánticas) |
-| POST | `/v1/admin/config/activate` · `/rollback` | admin | Activa versión / vuelve a la anterior |
+| POST | `/v1/admin/config/draft` | admin/editor | Guarda borrador (Zod + reglas semánticas) |
+| POST | `/v1/admin/config/activate` · `/rollback` | admin | Activa / vuelve a la versión anterior |
 
-Todos los errores tienen forma `{ error: { code, message, requestId } }`. Los contratos exactos viven en [`packages/shared/src/schemas.ts`](./packages/shared/src/schemas.ts).
+Errores: `{ error: { code, message, requestId } }`. Contratos en [`packages/shared/src/schemas.ts`](./packages/shared/src/schemas.ts).
 
-Ejemplo:
+## Variables de entorno
 
-```bash
-curl -X POST localhost:4000/v1/chat -H 'content-type: application/json' \
-  -d '{"message":"¿Qué productos tiene Software DT?"}'
-```
-
-## 6. Variables de entorno
-
-Validadas con Zod al arrancar ([`packages/config`](./packages/config/src/index.ts)); en producción faltar `JWT_SECRET` o `ADMIN_PASSWORD_HASH` **impide el arranque**.
+Validadas con Zod al arrancar; en producción faltar `JWT_SECRET` o `ADMIN_PASSWORD_HASH` **impide el arranque**. Lista completa en [`.env.example`](./.env.example).
 
 | Variable | Obligatoria | Notas |
 |---|---|---|
-| `NODE_ENV`, `PORT`, `HOST`, `LOG_LEVEL` | no | `PORT=4000` |
-| `CORS_ORIGINS` | no | Lista separada por comas (orígenes que pueden llamar a la API) |
-| `MONGODB_URI`, `MONGODB_DB` | prod | Sin URI → memoria en proceso (se pierde al reiniciar) |
-| `REDIS_URL` | prod | Sin URL → sesiones y rate limit en proceso |
-| `JWT_SECRET` | prod | ≥ 32 caracteres. En dev se genera uno efímero |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | prod | Hash: `pnpm --filter @maria/api hash-password "clave larga"` |
+| `MONGODB_URI`, `REDIS_URL` | prod | Sin ellas: memoria en proceso (se pierde al reiniciar) |
+| `JWT_SECRET` | prod | ≥ 32 caracteres |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | prod | `pnpm --filter @bot/api hash-password "clave larga"` |
 | `ADMIN_PASSWORD` | solo dev | Ignorada en producción |
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `ANTHROPIC_API_KEY` | no | Cada clave registra su proveedor |
-| `NEXT_PUBLIC_API_URL` (web) · `API_URL` (admin) | sí | URL de la API |
-| `FRAME_ANCESTORS` (web) | no | Dominios que pueden incrustar `/embed` |
+| `ENGINE_CPP_BIN` | no | Ruta al binario C++ |
+| `ENGINE_PYTHON_URL`, `ENGINE_SECRET` | no | URL **interna** y secreto HMAC (≥ 32); el secreto es obligatorio si hay URL |
+| `ENGINE_ORDER` | no | Orden y failover (`cpp,python`) |
+| `CORS_ORIGINS`, `FRAME_ANCESTORS` | no | Orígenes del API y dominios que pueden incrustar el widget |
 
-## 7. Personalidad, skills, modelos y memoria
+## Widget web
 
-**Configuración única y versionada** (`BotConfig`). Contiene personalidad, modelos/routing, skills (activa + parámetros), límites y textos de UI. Ciclo: `draft → active → archived`. Nunca se edita lo activo: se crea un borrador, se valida y se activa; `rollback` reactiva la última versión archivada. El orquestador lee la versión activa en cada turno (caché de 5 s).
-
-**Personalidad** ([`packages/core/src/personality`](./packages/core/src/personality/index.ts)): identidad, estilo (formalidad/humor/directividad/calidez 0‑1), límites, modos (`cercana`, `profesional`, `tecnica`, `mentora`) y frases características. Se compila a un prompt de sistema determinista.
-
-**Skills**: módulos independientes con contrato `Skill` (`id`, `permissions`, `match()`, `run()`). Reciben **solo** lo que su permiso permite (`memory:read`, `memory:write`, `dt:read`) y corren con timeout duro. Incluidas: `memory` ("recuerda que…", "qué recuerdas de mí", "olvida todo"), `clock`, `software-dt` (conocimiento configurable desde admin).
-
-**Multi-modelo**: `forcedModel` › primera regla que coincida (`skill`, `complexity`, `channel`) › preferencia de la skill › `defaultModel` › `fallback`. Se filtran los modelos sin proveedor registrado. Si un modelo falla o expira, se prueba el siguiente.
-
-**Memoria**: corto plazo (turnos de la sesión, Redis, TTL 24 h) y largo plazo (hechos por `orgId:userId`, MongoDB, etiquetados con `skillId`). Una sola fachada (`MemoryService`) y una sola clave lógica, para evitar contradicciones entre almacenes.
-
-## 8. Widget web (versión para sitios)
-
-Un renglón de entrada + foto de María en formato pasaporte (7:9). El historial se despliega hacia arriba solo cuando hay conversación.
-
-- Componente React: `apps/web/components/MariaWidget.tsx` (Zustand, accesible, respeta `prefers-reduced-motion`).
-- Incrustar en **cualquier** web:
+Un renglón + avatar en formato pasaporte (7:9). Incrusta en cualquier sitio:
 
 ```html
 <script src="https://TU-WEB/embed.js" defer></script>
 ```
 
-Inserta un `<iframe>` hacia `/embed` y lo redimensiona por `postMessage`. Los dominios permitidos se controlan con `FRAME_ANCESTORS` (CSP `frame-ancestors`). La foto vive en `apps/web/public/maria.png` y su URL se cambia desde el admin (`ui.avatarUrl`).
+Cambia nombre, saludo y avatar desde el panel (`personality.identity.name`, `ui.greeting`, `ui.avatarUrl`). El avatar por defecto es `apps/web/public/avatar.svg`: reemplázalo por tu imagen.
 
-## 9. Seguridad (resumen)
+## Seguridad
 
-Zod en todos los bordes · JWT corto + refresh de un solo uso (hash SHA‑256 en el almacén) · RBAC (`admin`/`editor`/`viewer`) · scrypt para claves · comparación en tiempo constante · admin con cookies **httpOnly + SameSite=Strict** y BFF que solo reenvía `/v1/admin/*` · header anti‑CSRF · rate limit por ruta (Redis en prod) · helmet + CORS por lista · límite de body 32 KB · guardrails de entrada/salida · skills con permisos mínimos · logs con `redact` de credenciales · errores 5xx sin detalles internos. Detalle y modelo de amenazas en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Zod en todos los bordes · JWT corto + refresh de un solo uso · RBAC · scrypt · comparación en tiempo constante · admin con cookies **httpOnly + SameSite=Strict**, BFF con lista de rutas y header anti‑CSRF · rate limit por ruta · helmet + CORS por lista · body ≤ 32 KB · guardrails de entrada/salida · skills con permisos mínimos · logs con `redact` · 5xx sin detalles internos · motores con firma HMAC, límites y validación estricta. Modelo de amenazas en [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md). Reporte de vulnerabilidades: [`SECURITY.md`](./SECURITY.md).
 
-## 10. Observabilidad
+## Observabilidad
 
-Pino JSON. Cada turno emite `msg:"turn"` con: `requestId`, `traceId` (header `x-trace-id` o el `requestId`), `skillId`, `modelUsed`, `latencyMs`, `tokens {input,output}`, `guardrail`, `configVersion`, `channel`. Los cambios de admin y los logins emiten `audit:true`. Cada respuesta incluye `x-request-id`.
+Pino JSON. Cada turno emite `msg:"turn"` con `requestId`, `traceId`, `skillId`, `modelUsed`, `latencyMs`, `tokens`, `guardrail`, `configVersion`, `channel`. Cambios de admin y logins llevan `audit:true`. El motor Python registra eventos JSON **sin** los valores numéricos de la solicitud.
 
-## 11. Despliegue
+## Pruebas
 
-- **API / worker**: `docker/Dockerfile.api` → Railway o AWS (ECS/EC2). Necesitan `MONGODB_URI` (Atlas) y `REDIS_URL`.
-- **Web y admin**: `docker/Dockerfile.next` (`APP=web|admin`) o Vercel (root `apps/web` / `apps/admin`).
-- **Cloudflare** delante: WAF, rate limiting perimetral y caché de `/embed.js` y `/maria.png`. Con proxy activo, la API usa `trustProxy` en producción.
-- Orden recomendado en producción: Atlas + Redis → API → web → admin → apuntar el snippet del widget.
+```bash
+pnpm typecheck && pnpm test && pnpm build      # TypeScript: core 15 · api 9 · engines 21
+make -C engines all                            # C++ (Release + ASan/UBSan), Python, diferencial
+# Integración de clientes TS contra motores reales:
+ENGINE_CPP_BIN=$PWD/engines/cpp/build/bot-engine ENGINE_PY_URL=http://127.0.0.1:8100 ENGINE_SECRET=... \
+  pnpm --filter @bot/engines --filter @bot/api test
+```
 
-## 12. Cómo se alinea con las observaciones del spec
+CI (`.github/workflows`): Node (typecheck, tests, build, `pnpm audit`), C++ (Release + sanitizers), Python (3.11–3.13: ruff, mypy, pytest), diferencial, integración y CodeQL.
 
-| Observación | Decisión en v1 |
-|---|---|
-| Riesgo de sobreingeniería | Núcleo determinista estrecho; memoria en 2 almacenes (no 5); router por reglas; worker solo esqueleto |
-| Guardrails desacoplados | `Orchestrator` es el único camino; entrada y salida envuelven todo el ciclo; los skills solo ven fachadas con permisos |
-| Memoria sin duplicación | Una fachada, clave `orgId:userId(:skillId)`; Redis efímero, MongoDB persistente |
-| Admin "100 %" con trampa | Todo validado con Zod + reglas semánticas, versionado `draft/active/archived`, rollback y auditoría |
-| Ecosistema DT | Skills y adapters son los puntos de integración; `software-dt` ya consume parámetros editables. Siguiente paso: contratos HTTP firmados |
-| Puente a Python/C++ | Se expondrán como servicios o jobs del `worker` detrás de colas, nunca en el hilo de Fastify |
-| Docker / edge | Dockerfiles, compose y guía Cloudflare incluidos |
-| Observabilidad desde el día 1 | Ver sección 10 |
+## Despliegue
 
-## 13. Ruta sugerida hacia el MVP
+- **API / worker**: `docker/Dockerfile.api` (incluye el binario C++). **Motor Python**: `docker/Dockerfile.engine-python` **sin puerto público**. **Web y admin**: `docker/Dockerfile.next` (`APP=web|admin`) o Vercel.
+- Detrás de un proxy/WAF (p. ej. Cloudflare); la API activa `trustProxy` en producción.
+- Los Dockerfiles y el compose están escritos con las mismas pautas que el resto del repo, pero revísalos en tu entorno antes de producción.
 
-1. Conectar `GEMINI_API_KEY` y ajustar personalidad desde el admin.
-2. Skills de dominio con datos reales (contratos HTTP firmados hacia Software DT / Digital Twin DT).
-3. Streaming SSE + adapters WhatsApp/Telegram.
-4. Worker: resumen de memoria y jobs hacia servicios Python/C++ (visión, radar).
-5. E2E con Playwright, métricas de costo por modelo, editor visual de configuración.
+## Contribuir y licencia
 
----
-Licencia: propietaria · © Software DT
+Lee [`CONTRIBUTING.md`](./CONTRIBUTING.md) y [`AGENTS.md`](./AGENTS.md). Licencia [MIT](./LICENSE).

@@ -1,6 +1,6 @@
 import jwt from '@fastify/jwt';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { forbidden, unauthorized, type Role } from '@maria/shared';
+import { forbidden, unauthorized, type Role } from '@bot/shared';
 import type { AppDeps } from '../app';
 
 declare module '@fastify/jwt' {
@@ -11,7 +11,7 @@ declare module '@fastify/jwt' {
 }
 
 export async function authPlugin(app: FastifyInstance, deps: AppDeps) {
-  await app.register(jwt, { secret: deps.env.JWT_SECRET, sign: { expiresIn: '15m', iss: 'maria-api' }, verify: { allowedIss: 'maria-api' } });
+  await app.register(jwt, { secret: deps.env.JWT_SECRET, sign: { expiresIn: '15m', iss: 'bot-api' }, verify: { allowedIss: 'bot-api' } });
 }
 
 /** preHandler de RBAC: verifica JWT y que el rol esté permitido. */

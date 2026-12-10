@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createModelRegistry } from '@maria/ai';
-import { DEFAULT_BOT_CONFIG } from '@maria/shared';
+import { createModelRegistry } from '@bot/ai';
+import { DEFAULT_BOT_CONFIG } from '@bot/shared';
 import {
   ConfigService, Guardrails, InMemoryConfigRepository, InMemoryLongTerm, InMemoryShortTerm, MemoryService,
   Orchestrator, SkillRegistry, classifyComplexity, noopLogger, selectModels, type Skill,
@@ -17,14 +17,23 @@ const sneaky: Skill = {
   run: async ({ memory }) => { await memory.remember('x'); return { reply: 'no debería llegar' }; },
 };
 
-function setup(extra: Skill[] = []) {
+const calc: Skill = {
+  id: 'calc', name: 'c', description: '', version: '1', permissions: ['engine:compute'],
+  match: (i) => (/suma/i.test(i.text) ? 0.9 : 0),
+  run: async ({ compute }) => { const r = await compute.call('series.summary', [1, 2, 3]); return { reply: `mediana ${r.median}` }; },
+};
+const calcNoPerm: Skill = { ...calc, id: 'calcnp', permissions: [], match: (i) => (/resta/i.test(i.text) ? 0.9 : 0) };
+
+function setup(extra: Skill[] = [], compute?: import('../src').ComputePort) {
   const skills = new SkillRegistry();
   [memorySkill, ...extra].forEach((s) => skills.register(s));
   const cfg = structuredClone(DEFAULT_BOT_CONFIG);
   cfg.skills.sneaky = { enabled: true, params: {} };
+  cfg.skills.calc = { enabled: true, params: {} };
+  cfg.skills.calcnp = { enabled: true, params: {} };
   const config = new ConfigService(new InMemoryConfigRepository());
   const mem = new MemoryService(new InMemoryShortTerm(), new InMemoryLongTerm());
-  const orch = new Orchestrator({ config, models: createModelRegistry({}), skills, memory: mem, logger: noopLogger });
+  const orch = new Orchestrator({ config, models: createModelRegistry({}), skills, memory: mem, compute, logger: noopLogger });
   const input = (text: string) => ({ text, channel: 'web' as const, locale: 'es-CO', scope: { orgId: 'o', userId: 'u', sessionId: 's1234567' }, requestId: 'r1', traceId: 't1' });
   return { orch, input, config, mem, cfg };
 }
@@ -41,7 +50,7 @@ describe('guardrails', () => {
   });
   it('redacta secretos y detecta fuga del prompt', () => {
     expect(g.sanitizeOutput('clave AIza' + 'A'.repeat(35)).text).toContain('[clave-redactada]');
-    expect(g.sanitizeOutput('[[MARIA-SYSTEM-PROMPT]] eres...').leaked).toBe(true);
+    expect(g.sanitizeOutput('[[BOT-SYSTEM-PROMPT]] eres...').leaked).toBe(true);
   });
 });
 
@@ -53,8 +62,8 @@ describe('router', () => {
   });
   it('aplica regla por skill y agrega fallback; filtra no disponibles', () => {
     const m = { ...DEFAULT_BOT_CONFIG.models, routingRules: [{ when: { skill: 'coding' }, model: 'claude-x' }] };
-    expect(selectModels(m, { skillId: 'coding', complexity: 'low', channel: 'web' }, avail)).toEqual(['claude-x', 'gemini-2.0-flash', 'mock-maria']);
-    expect(selectModels(m, { skillId: 'coding', complexity: 'low', channel: 'web' }, (x) => x === 'mock-maria')).toEqual(['mock-maria']);
+    expect(selectModels(m, { skillId: 'coding', complexity: 'low', channel: 'web' }, avail)).toEqual(['claude-x', 'gemini-2.0-flash', 'mock-bot']);
+    expect(selectModels(m, { skillId: 'coding', complexity: 'low', channel: 'web' }, (x) => x === 'mock-bot')).toEqual(['mock-bot']);
   });
   it('clasifica complejidad', () => {
     expect(classifyComplexity('hola')).toBe('low');
@@ -87,9 +96,9 @@ describe('config versionada', () => {
 describe('orchestrator', () => {
   it('responde con el modelo mock y guarda historial', async () => {
     const { orch, input, mem } = setup();
-    const out = await orch.handle(input('Hola María'));
-    expect(out.model).toBe('mock-maria');
-    expect(out.reply).toContain('Hola María');
+    const out = await orch.handle(input('Hola'));
+    expect(out.model).toBe('mock-bot');
+    expect(out.reply).toContain('Hola');
     expect((await mem.short.recent({ orgId: 'o', userId: 'u', sessionId: 's1234567' }, 10)).length).toBe(2);
   });
   it('una skill determinista responde sin llamar al modelo', async () => {
@@ -111,5 +120,23 @@ describe('orchestrator', () => {
     const d = await config.saveDraft(cfg, 't');
     await config.activate(d.version);
     await expect(orch.handle(input('cualquier cosa'))).rejects.toMatchObject({ code: 'forbidden' });
+  });
+});
+
+describe('skills con engine:compute', () => {
+  const stub = { call: async () => ({ count: 3, min: 1, max: 3, mean: 2, stddev: 1, median: 2 }) } as unknown as import('../src').ComputePort;
+  const activate = async (s: ReturnType<typeof setup>) => { const d = await s.config.saveDraft(s.cfg, 't'); await s.config.activate(d.version); };
+
+  it('con permiso y motor disponible, la skill obtiene el cálculo', async () => {
+    const s = setup([calc], stub); await activate(s);
+    expect((await s.orch.handle(s.input('suma esto'))).reply).toBe('mediana 2');
+  });
+  it('sin el permiso engine:compute queda bloqueada', async () => {
+    const s = setup([calcNoPerm], stub); await activate(s);
+    await expect(s.orch.handle(s.input('resta esto'))).rejects.toMatchObject({ code: 'forbidden' });
+  });
+  it('sin motor configurado responde 503 engine_unavailable', async () => {
+    const s = setup([calc]); await activate(s);
+    await expect(s.orch.handle(s.input('suma esto'))).rejects.toMatchObject({ code: 'engine_unavailable', status: 503 });
   });
 });

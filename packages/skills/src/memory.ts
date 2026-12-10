@@ -1,4 +1,4 @@
-import type { Skill } from '@maria/core';
+import type { Skill } from '@bot/core';
 
 const REMEMBER = /\b(recuerda|acu[eé]rdate|anota|guarda)\b[^.?!]*?\bque\b\s+(.+)/i;
 const RECALL = /(qu[eé]\s+(recuerdas|sabes)\s+(de|sobre)\s+m[ií]|qu[eé]\s+recuerdas)/i;

@@ -1,12 +1,21 @@
-# Uso: docker build -f docker/Dockerfile.api -t maria-api .   (APP=worker para el worker)
+# Uso: docker build -f docker/Dockerfile.api -t bot-api .   (APP=worker para el worker)
+# Motor C++ (compute.v1). Necesita red en el build para descargar nlohmann/json (versión y hash fijados).
+FROM node:22-alpine AS cpp
+RUN apk add --no-cache build-base cmake
+WORKDIR /src
+COPY engines/cpp engines/cpp
+COPY engines/spec engines/spec
+RUN cmake -S engines/cpp -B /build -DCMAKE_BUILD_TYPE=Release -DENGINE_BUILD_TESTS=OFF \
+ && cmake --build /build -j2 && cmake --install /build --prefix /out
+
 FROM node:22-alpine AS build
 ARG APP=api
 RUN corepack enable
 WORKDIR /repo
 COPY . .
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @maria/${APP} build \
- && pnpm --filter @maria/${APP} deploy --prod /out \
+RUN pnpm --filter @bot/${APP} build \
+ && pnpm --filter @bot/${APP} deploy --prod /out \
  && cp -r apps/${APP}/dist /out/dist
 
 FROM node:22-alpine
@@ -14,6 +23,8 @@ ARG APP=api
 ENV NODE_ENV=production APP=${APP}
 WORKDIR /app
 COPY --from=build /out .
+COPY --from=cpp /out/bin/bot-engine /usr/local/bin/bot-engine
+ENV ENGINE_CPP_BIN=/usr/local/bin/bot-engine
 USER node
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s CMD wget -qO- http://127.0.0.1:4000/health >/dev/null 2>&1 || [ "$APP" = "worker" ]
