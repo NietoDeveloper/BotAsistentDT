@@ -6,5 +6,4 @@ export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body
   const r = await fetch(`/api/bff/${path}`, {
     method,
     headers: { 'content-type': 'application/json', 'x-requested-with': 'maria-admin' },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
+    body: body === undefined ? undefined : JSON.stringify(
