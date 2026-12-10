@@ -15,11 +15,7 @@ export default functiions.find((x) => x.status === 'active');
 
   const run = async (fn: () => Promise<unknown>, ok: string) => {
     try { await fn(); setMsg({ ok: true, text: ok }); await load(); }
-    catch (e) {
-      const d = e instanceof Api
-  const saveDraft = () => {
-    let parsed: unknown;
-    <main className="mx-auto max-w-5xl px-5 py-8">
+    catch (e) { px-5 py-8">
       <header className="flex items-center justify-between">
         <div><h1 className="text-xl font-semibold">Panel de María</h1><p className="text-sm text-slate2">Versión activa: v{versions.find((v) => v.status === 'active')?.version ?? '—'}</p></div>
         <button onClick={logout} className={`${btn} border border-ink/15 bg-white`}>Salir</button>
