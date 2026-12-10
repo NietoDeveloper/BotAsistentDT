@@ -11,15 +11,7 @@ const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline fo
 export default functiions.find((x) => x.status === 'active');
     setEditor((cur) => cur || JSON.stringify(active?.config ?? {}, null, 2));
   }, []);
-  useEffect(() => { void load(); }, [load]);
-
-  const run = async (fn: () => Promise<unknown>, ok: string) => {
-    try { await fn(); setMsg({ ok: true, text: ok }); await load(); }
-    catch (e) { px-5 py-8">
-      <header className=ick={() => setTab(k)} aria-current={tab === k} className={`-mb-px border-b-2 px-4 py-2.5 text-sm ${tab === k ? 'border-ink font-semibold' : 'border-transparent text-slate2'}`}>{l}</button>
-        ))}
-      </nav>
-      {msg && <p role="status" className={`mt-4 rounded-lg px-3 py-2 text-sm ${msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{msg.text}</p>}
+  useEffect(() => { void load(sName={`mt-4 rounded-lg px-3 py-2 text-sm ${msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{msg.text}</p>}
 
       {tab === 'config' && (
         <section className="mt-5">
