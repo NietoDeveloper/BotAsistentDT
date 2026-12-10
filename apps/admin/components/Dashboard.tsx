@@ -15,11 +15,7 @@ export default functiions.find((x) => x.status === 'active');
         <section className="mt-5">
           <div className="mb-3 flex justify-end"><button onClick={() => run(() => call('v1/admin/config/rollback', 'POST'), 'Rollback aplicado.')} className={`${btn} border border-ink/15 bg-white`}>Rollback a la anterior</button></div>
           <ul className="divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
-            {versions.map((v) => (
-              <li key={v.version} className="flex items-center justify-between gap-4 px-4 py-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium">v{v.version} · <span className={v.status === 'active' ? 'text-emerald-700' : 'text-slate2'}>{v.status === 'active' ? 'activa' : v.status === 'draft' ? 'borrador' : 'archivada'}</span></p>
-                  <p className="truncate text-xs text-slate2">{v.note || 'Sin nota'} · {v.createdBy} · {new Date(v.createdAt).toLocaleString('es-CO')}</p>
+            {versions.map((v) "truncate text-xs text-slate2">{v.note || 'Sin nota'} · {v.createdBy} · {new Date(v.createdAt).toLocaleString('es-CO')}</p>
                 </div>
                 {v.status !== 'active' && <button onClick={() => run(() => call('v1/admin/config/activate', 'POST', { version: v.version }), `Versión ${v.version} activada.`)} className={`${btn} bg-ink text-white`}>Activar</button>}
                 <button onClick={() => { setEditor(JSON.stringify(v.config, null, 2)); setTab('config'); }} className={`${btn} border border-ink/15`}>Editar copia</button>
