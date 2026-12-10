@@ -1,0 +1,12 @@
+# María Saenz — Bot Asistente (Software DT)
+> Monorepo TypeScript (pnpm + Turborepo). Bot conversacional con personalidad configurable, skills, multi-modelo y memoria.
+
+- [README.md](README.md): visión, arranque, API, variables de entorno, decisiones
+- [AGENTS.md](AGENTS.md): invariantes y recetas para extender
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): flujo, datos, amenazas
+- [packages/shared/src/schemas.ts](packages/shared/src/schemas.ts): contratos Zod (API y configuración)
+- [packages/core/src/orchestrator/index.ts](packages/core/src/orchestrator/index.ts): pipeline de un turno
+- [packages/core/src/skills-engine/index.ts](packages/core/src/skills-engine/index.ts): contrato de skills
+- [packages/ai/src/providers.ts](packages/ai/src/providers.ts): proveedores de modelos
+- [apps/api/src/routes](apps/api/src/routes): endpoints HTTP
+- [apps/web/components/MariaWidget.tsx](apps/web/components/MariaWidget.tsx): widget web

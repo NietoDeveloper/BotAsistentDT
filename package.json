@@ -1,0 +1,22 @@
+{
+  "name": "bot-asistente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "María Saenz — Bot Asistente de Software DT (monorepo v1)",
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run typecheck",
+    "dev:api": "pnpm --filter @maria/api dev",
+    "dev:web": "pnpm --filter @maria/web dev",
+    "dev:admin": "pnpm --filter @maria/admin dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.3"
+  }
+}
