@@ -17,11 +17,7 @@ export default function Dashboard() {
         <label className="block text-sm">Correo
           <input type="emai
 }
-
-function Panel({ onLogout }: { onLogout: () => void }) {
-  const [tab, setTab] = useState<Tab>('config');
-  const [versions, setVersions] = useState<Version[]>([]);
-  const [skills, setSkills] = useState<SkillRow[]>([]);
+useState<SkillRow[]>([]);
   const [editor, setEditor] = useState('');
   const [note, setNote] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
