@@ -16,21 +16,13 @@ export default function Dashboard() {
 }act.FormEvent) => {
     e.preventDefault();
     setErr('');
-    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'maria-admin' }, body: JSON.stringify({ email, password }) });
-    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Correo o clave incorrectos.');
-  };
-  return (
-    <main className="mx-auto mt-[18vh] w-[min(380px,92vw)]">
+    const r = await fetch('/api/a18vh] w-[min(380px,92vw)]">
       <h1 className="text-2xl fonName="mt-8 space-y-4">
         <label className="block text-sm">Correo
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" className="mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 outline-none focus:border-ink" />
         </label>
         <label className="block text-sm">Clave
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" className="mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 outline-none focus:border-ink" />
-        </label>
-        {err && <p role="alert" className="text-sm text-red-700">{err}</p>}
-        <button className={`${btn} w-full bg-ink text-white`}>Entrar</button>
-      </form>
+          <input typ
     </main>
   );
 }
