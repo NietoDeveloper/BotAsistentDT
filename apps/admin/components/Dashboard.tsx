@@ -13,11 +13,6 @@ const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline fo
                 {v.status !== 'active' && <button onClick={() => run(() => call('v1/admin/config/activate', 'POST', { version: v.version }), `Versión ${v.version} activada.`)} className={`${btn} bg-ink text-white`}>Activar</button>}
                 <button onClick={() => { setEditor(JSON.stringify(v.config, null, 2)); setTab('config'); }} className={`${btn} border border-ink/15`}>Editar copia</button>
               </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {tab === 'skills' && (
         <ul className="mt-5 divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
           {skills.map((s) => (
