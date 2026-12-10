@@ -3,6 +3,3 @@ export class ApiError extends Error {
 }
 
 export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body?: unknown): Promise<T> {
-  const r = await fetch(`/api/bff/${path}`, {
-    method,
-    
