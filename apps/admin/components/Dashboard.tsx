@@ -13,15 +13,7 @@ export default functiions.find((x) => x.status === 'active');
   }, []);
   useEffect(() => { void load(sName={`mt-4 rounded-lg px-3 py-2 text-sm ${msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{msg.text}</p>}
 
-      {tab === 'config' && (
-        <section className="mt-5">
-          <p className="mb-2 text-sm text-slate2">Edita la configuración (personalidad, modelos, skills, límites, UI). Se valida con Zod y se guarda como borrador; nada cambia hasta activarla.</p>
-          <textarea value={editor} onChange={(e) => setEditor(e.target.value)} spellCheck={false} aria-label="Configuración en JSON" className="h-[460px] w-full rounded-lg border border-ink/15 bg-white p-3 font-mono text-[13px] leading-5 outline-none focus:border-ink" />
-          <div className="mt-3 flex gap-3">
-            <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Nota del cambio" className="flex-1 rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-ink" />
-            <button onClick={saveDraft} className={`${btn} bg-ink text-white`}>Guardar borrador</button>
-          </div>
-        </section>
+      {tab === 'co
       )}
 
       {tab === 'versions' && (
