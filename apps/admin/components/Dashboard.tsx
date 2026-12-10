@@ -12,9 +12,7 @@ export default function Dashboard() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   useEffect(() => { call('v1/admin/config/active').then(() => setAuthed(true)).catch(() => setAuthed(false)); }, []);
   if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
-  return authed ? <Panel onLogout={() => setAuthed(false)} /> : <Login onOk={() => setAuthed(true)} />;
-}act.FormEvent) => {
-    e.preventDefault();
+  return authed ? <Panel o
     setErr('');
     const r = await fetch('/api/a18vh] w-[min(380px,92vw)]">
       <h1 className="text-2xl fonName="mt-8 space-y-4">
