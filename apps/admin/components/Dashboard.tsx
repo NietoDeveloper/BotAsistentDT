@@ -10,10 +10,7 @@ const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline fo
  divide-ink/10 rounded-xl border border-ink/10 bg-white">
             {versions.map((v) "truncate text-xs text-slate2">{v.note || 'Sin nota'} · {v.createdBy} · {new Date(v.createdAt).toLocaleString('es-CO')}</p>
                 </div>
-                {v.status !== 'active' && <button onClick={() => run(() => call('v1/admin/config/activate', 'POST', { version: v.version }), `Versión ${v.version} activada.`)} className={`${btn} bg-ink text-white`}>Activar</button>}
-                <button onClicksm font-medium">{s.name} <span className="font-normal text-slate2">({s.id} · v{s.version})</span> — {s.enabled ? 'activa' : 'inactiva'}</p>
-              <p className="text-sm text-slate2">{s.description}</p>
-              <p className="mt-1 text-xs text-slate2">Permisos: {s.permissions.length ? s.permissions.join(', ') : 'ninguno'}</p>
+                {v.status !== 'a text-xs text-slate2">Permisos: {s.permissions.length ? s.permissions.join(', ') : 'ninguno'}</p>
             </li>
           ))}
         </ul>
