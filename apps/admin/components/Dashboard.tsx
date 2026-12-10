@@ -13,11 +13,7 @@ export default function Dashboard() {
   useEffect(() => { call('v1/admin/config/active').then(() => setAuthed(true)).catch(() => setAuthed(false)); }, []);
   if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
   return authed ? <Panel onLogout={() => setAuthed(false)} /> : <Login onOk={() => setAuthed(true)} />;
-}
- useState('');
-  const [password, setPassword] = useState('');
-  const [err, setErr] = useState('');
-  const submit = async (e: React.FormEvent) => {
+}act.FormEvent) => {
     e.preventDefault();
     setErr('');
     const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'maria-admin' }, body: JSON.stringify({ email, password }) });
