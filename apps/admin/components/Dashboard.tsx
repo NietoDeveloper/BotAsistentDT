@@ -16,13 +16,7 @@ export default functiions.find((x) => x.status === 'active');
   const run = async (fn: () => Promise<unknown>, ok: string) => {
     try { await fn(); setMsg({ ok: true, text: ok }); await load(); }
     catch (e) { px-5 py-8">
-      <header className="flex items-center justify-between">
-        <div><h1 className="text-xl font-semibold">Panel de María</h1><p className="text-sm text-slate2">Versión activa: v{versions.find((v) => v.status === 'active')?.version ?? '—'}</p></div>
-        <button onClick={logout} className={`${btn} border border-ink/15 bg-white`}>Salir</button>
-      </header>
-      <nav className="mt-6 flex gap-1 border-b border-ink/10" aria-label="Secciones">
-        {([['config', 'Configuración'], ['versions', 'Versiones'], ['skills', 'Skills']] as const).map(([k, l]) => (
-          <button key={k} onClick={() => setTab(k)} aria-current={tab === k} className={`-mb-px border-b-2 px-4 py-2.5 text-sm ${tab === k ? 'border-ink font-semibold' : 'border-transparent text-slate2'}`}>{l}</button>
+      <header className=ick={() => setTab(k)} aria-current={tab === k} className={`-mb-px border-b-2 px-4 py-2.5 text-sm ${tab === k ? 'border-ink font-semibold' : 'border-transparent text-slate2'}`}>{l}</button>
         ))}
       </nav>
       {msg && <p role="status" className={`mt-4 rounded-lg px-3 py-2 text-sm ${msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{msg.text}</p>}
