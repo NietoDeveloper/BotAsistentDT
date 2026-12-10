@@ -15,12 +15,7 @@ export default function Dashboard() {
   return authed ? <Panel o18vh] w-[min(380px,92vw)]">
       <h1 className="text-2xl fonName="mt-8 space-y-4">
         <label className="block text-sm">Correo
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" className="mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 outline-none focus:border-ink" />
-        </label>
-        <label className="block text-sm">Clave
-          <input typ
-    </main>
-  );
+          <input type="emai
 }
 
 function Panel({ onLogout }: { onLogout: () => void }) {
