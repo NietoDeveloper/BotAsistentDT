@@ -7,14 +7,7 @@ interface SkillRow { id: string; name: string; description: string; version: str
 type Tab = 'config' | 'versions' | 'skills';
 
 const btn = 'rounded-lg px-3.5 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-40';
-
-export default functiions.find((x) => x.status === 'active');
-    setEditor((cur) => cur || JSON.stringify(active?.config ?? {}, null, 2));
-  }, []);
-      {tab === 'versions' && (
-        <section className="mt-5">
-          <div className="mb-3 flex justify-end"><button onClick={() => run(() => call('v1/admin/config/rollback', 'POST'), 'Rollback aplicado.')} className={`${btn} border border-ink/15 bg-white`}>Rollback a la anterior</button></div>
-          <ul className="divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
+ divide-ink/10 rounded-xl border border-ink/10 bg-white">
             {versions.map((v) "truncate text-xs text-slate2">{v.note || 'Sin nota'} · {v.createdBy} · {new Date(v.createdAt).toLocaleString('es-CO')}</p>
                 </div>
                 {v.status !== 'active' && <button onClick={() => run(() => call('v1/admin/config/activate', 'POST', { version: v.version }), `Versión ${v.version} activada.`)} className={`${btn} bg-ink text-white`}>Activar</button>}
