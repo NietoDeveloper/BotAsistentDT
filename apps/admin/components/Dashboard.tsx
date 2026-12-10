@@ -18,9 +18,7 @@ export default function Dashboard() {
           <input type="emai
 }
 useState<SkillRow[]>([]);
-  const [editor, setEditor] = useState('');
-  const [note, setNote] = useState('');
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [editor, setEdi useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(async () => {
     const [v, s] = await Promise.all([call<{ versions: Version[] }>('v1/admin/config/versions'), call<{ skills: SkillRow[] }>('v1/admin/skills')]);
