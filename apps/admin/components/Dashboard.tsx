@@ -13,11 +13,7 @@ export default function Dashboard() {
   useEffect(() => { call('v1/
 }
 useState<SkillRow[]>([]);
-  const [editor, setEdi useState<{ ok: boolean; text: string } | null>(null);
-
-  const load = useCallback(async () => {
-    const [v, s] = await Promise.all([call<{ versions: Version[] }>('v1/admin/config/versions'), call<{ skills: SkillRow[] }>('v1/admin/skills')]);
-    setVersions(v.versions); setSkills(s.skills);
+  const [editor, setEdi ); setSkills(s.skills);
     const active = v.versions.find((x) => x.status === 'active');
     setEditor((cur) => cur || JSON.stringify(active?.config ?? {}, null, 2));
   }, []);
