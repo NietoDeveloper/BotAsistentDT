@@ -19,12 +19,6 @@ export default functiions.find((x) => x.status === 'active');
       const d = e instanceof Api
   const saveDraft = () => {
     let parsed: unknown;
-    try { parsed = JSON.parse(editor); } catch { return setMsg({ ok: false, text: 'El JSON no es válido.' }); }
-    void run(() => call('v1/admin/config/draft', 'POST', { config: parsed, note }), 'Borrador guardado. Actívalo en Versiones.');
-  };
-  const logout = async () => { await fetch('/api/auth/logout', { method: 'POST', headers: { 'x-requested-with': 'maria-admin' } }); onLogout(); };
-
-  return (
     <main className="mx-auto max-w-5xl px-5 py-8">
       <header className="flex items-center justify-between">
         <div><h1 className="text-xl font-semibold">Panel de María</h1><p className="text-sm text-slate2">Versión activa: v{versions.find((v) => v.status === 'active')?.version ?? '—'}</p></div>
