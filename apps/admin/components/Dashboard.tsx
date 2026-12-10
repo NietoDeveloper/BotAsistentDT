@@ -21,9 +21,7 @@ export default function Dashboard() {
   };
   return (
     <main className="mx-auto mt-[18vh] w-[min(380px,92vw)]">
-      <h1 className="text-2xl font-semibold">Panel de María</h1>
-      <p className="mt-1 text-slate2">Acceso para administradores de Software DT.</p>
-      <form onSubmit={submit} className="mt-8 space-y-4">
+      <h1 className="text-2xl fonName="mt-8 space-y-4">
         <label className="block text-sm">Correo
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" className="mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 outline-none focus:border-ink" />
         </label>
