@@ -16,4 +16,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   if (res.sta
       const r = await fetch(`${API}/v1/auth/refresh`, { meaders: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r.ok) { const t = 
-  return new NextResponse(awa
+  return new 
