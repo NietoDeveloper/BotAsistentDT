@@ -9,4 +9,4 @@ export async function POST(req: NextRequest) {
     body: await req.text(),
     cache: 'no-store',
   });
-  if (!r.ok) return NextResponse.json({ error: 'Credenciales inválidas' }, { status: r.status === 429 ? 429 :
+  if (!r.ok) return NextResponse.json({ error: 'Credenciales inválidas' }, { status: r
