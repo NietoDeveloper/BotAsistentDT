@@ -7,5 +7,5 @@ export async function POST(req: NextRequest) {
   const rt = (await cookies()).get('bot_rt')?.value;
   if (rt) await fetch(`${API}/v1/auth/logout`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }) }).catch(() => {});
   await clearSession();
-  return NextResponse.json({ ok: true });
+  return NextResponse.json
 }
