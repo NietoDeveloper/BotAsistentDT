@@ -17,8 +17,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   if (res.status === 401) {
     const rt = jar.get('bot_rt')?.value;
       const r = await fetch(`${API}/v1/auth/refresh`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
-      if (r.ok) { const t = await r.json(); await setSession(t); res = await call(t.accessToken); }
-    }
+      if (r.ok) { const t = await r.json(); await setSession(t); res = await call(t.accessT
   }
   return new NextResponse(await res.text(), { status: res.status, headers: { 'content-type': 'application/json' } });
 }
