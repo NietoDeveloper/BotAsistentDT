@@ -1,1 +1,1 @@
-import { cookies } fr
+import { cooki
