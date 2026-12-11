@@ -9,8 +9,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   if (req.method !== 'GET' && req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
   const jar = await cookies();
-  const body = req.method === 'GET' ait req.text();
-  const call = (token?: string) =>
-    fetch(`${API}/${target}`, { method: req.method, headers: { 'coplication/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'n
-  let res = await call(ja
-  return new 
+  const body = req.method === 'GET' ait req.t
