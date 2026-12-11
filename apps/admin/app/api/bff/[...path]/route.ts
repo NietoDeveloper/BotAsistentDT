@@ -12,7 +12,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const body = req.method === 'GET' ? undefined : await req.text();
   const call = (token?: string) =>
     fetch(`${API}/${target}`, { method: req.method, headers: { 'coplication/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'n
-  let res = await call(jar.get('b
+  let res = await call(ja
   if (res.sta
       const r = await fetch(`${API}/v1/auth/refresh`, { meaders: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r.ok) { const t = 
