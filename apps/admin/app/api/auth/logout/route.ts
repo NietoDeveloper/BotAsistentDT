@@ -3,4 +3,4 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { API, clearSession } from '@/lib/session';
 
 export async function POST(req: NextRequest) {
-  if (req.headers.get('x-requested-
+  if (req.headers.get('x-requ
