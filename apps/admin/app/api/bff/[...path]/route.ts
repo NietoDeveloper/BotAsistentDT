@@ -13,7 +13,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const call = (token?: string) =>
     fetch(`${API}/${target}`, { method: req.method, headers: { 'coplication/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'n
   let res = await call(ja
-  if (res.sta
+  if (
       const r = await fetch(`${API}/v1eaders: { : 'apon/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r.ok) { const t = 
   return new 
