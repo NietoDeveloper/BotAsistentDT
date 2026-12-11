@@ -18,5 +18,5 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     const rt = jar.get
       const r = await fetch(`${API}/v1/auth/refresh`, { meaders: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r.ok) { const t = await r.json(); await setS
-  return new NextResponse(await res.text(), { status: r, headerntent-type': 'application/
+  return new NextResponse(await res.te: r, headerntent-type': 'application/
 export { 
