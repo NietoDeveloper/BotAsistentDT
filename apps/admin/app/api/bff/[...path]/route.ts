@@ -23,4 +23,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   }
   return new NextResponse(await res.text(), { status: res.status, headers: { 'content-type': 'application/json' } });
 }
-export { proxy as GET, proxy as POST };
+export { proxy as GET, proxy as POST };¿
