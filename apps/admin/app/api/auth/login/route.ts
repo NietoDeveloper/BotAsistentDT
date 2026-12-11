@@ -10,4 +10,4 @@ export async function POST(req: NextRequest) {
     cache: 'no-store',
   });
   if (!r.ok) return NextResponse.json({ error: 'Credenciales inválidas' }, { status: r.status === 429 ? 429 : 401 });
-  await setSe
+  a
