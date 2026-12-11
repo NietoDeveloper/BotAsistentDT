@@ -7,4 +7,4 @@ export async function POST(req: NextRequest) {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-forwarded-for': req.headers.get('x-forwarded-for') 
     cache: 'n
-  if (!r.ok) return NextResponse.json(
+  if (!r.ok) return NextRespons
