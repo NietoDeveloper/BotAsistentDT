@@ -13,13 +13,6 @@ packages/core
   run(ctx): Promise<{ reply?: string; modelContext?: string }>;
 }
 ```
-`ctx.memory` solo expone lo permitido; `ctx.signal` se aborta por timeout (`limits.skillTimeoutMs`).
-
-## Amenazas y mitigaciones
-
-| Amenaza | Mitigación |
-|---|---|
-| Prompt injection / extracción del prompt | Patrones de bloqueo en entrada, aviso al modelo si hay sospecha, marcador secreto de prompt detectado en salida |
 | Fuga de secretos en respuestas | Redacción de claves, JWT y URIs de Mongo en `sanitizeOutput` |
 | Skill que se sale de su rol | Fachada de memoria por permisos, timeout, sin acceso a DB |
 | Robo de tokens de admin | Cookies httpOnly + SameSite Strict, JWT de 15 min, refresh rotado, BFF con allowlist de rutas |
