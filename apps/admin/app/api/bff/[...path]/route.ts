@@ -10,5 +10,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const jar = await cookies();
   const body = req.method === 'GET' ? undefined :
   const call = (token?: string) =>
-    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${token}` 
-  return new NextRespo
+    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${
