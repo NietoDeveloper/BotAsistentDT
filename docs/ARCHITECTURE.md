@@ -8,4 +8,4 @@ Adapters (web/widget/api · WhatsApp, Telegram = v1.1)
         ▼
 apps/api  (Fastify: seguridad perimetral, auth, validación)
         ▼
-packages/core
+packages/cor
