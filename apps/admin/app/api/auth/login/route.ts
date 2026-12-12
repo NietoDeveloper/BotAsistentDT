@@ -1,1 +1,1 @@
-import { NextResponse, type NextReq
+import { NextResponse,
