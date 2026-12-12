@@ -1,3 +1,3 @@
 import { cookies } from 'next/headers';
 
-export const API = process.env.API_URL ?? 'http://localhost:4000';
+export const API = process.env.API_URL ?? 'http://localhost
