@@ -1,4 +1,3 @@
 import type { Metadata } from 'next';
 import './globals.css';
-export const metadata: Metadata = { title: 'Asistente · Panel de control', robots: { index: false, follow: false } };
 
