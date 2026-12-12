@@ -1,6 +1,0 @@
-export class ApiError extends Error {
-  constructor(public status: number, message: string, public details?: unknown) { super(message); }
-}
-
-export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body?: unknown): Promise<T> {
-  const r = await fetch(`/api/bff/${path}`, {
