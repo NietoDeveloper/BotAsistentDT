@@ -4,7 +4,3 @@ export class ApiError extends Error {
 
 export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body?: unknown): Promise<T> {
   const r = await fetch(`/api/bff/${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' },
-    body: body === undefined ? undefined : JSON.string
-  if (!r.ok) throw new ApiError(r.status, data?.error?.message ?? data?.error ?? 'Error', data?.error
