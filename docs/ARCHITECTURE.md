@@ -13,6 +13,4 @@ packages/core
   run(ctx): Promise<{ reply?: string; mod
 
 ## Límites conocidos de la v1
-- El "sandbox" de skills es conceptual (mismo proceso). Skills de terceros no confiables requieren aislamiento (worker/contenedor).
-- Detección de inyección por patrones: es una primera barrera, no una garantía.
-- El motor C++ no usa seccomp; el aislamiento adicional 
+- El "sandbox" de skills es conceptual (mismo proceso). Skills 
