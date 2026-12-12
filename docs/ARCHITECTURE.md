@@ -11,15 +11,7 @@ apps/api  (Fastify: seguridad perimetral, auth, validación)
 packages/core
   Orchestrator ─┬─ Guardrails (entradlimial 0.6
   run(ctx): Promise<{ reply?: string; modelContext?: string }>;
-}
-```
-| Fuga de secretos en respuestas | Redacción de claves, JWT y URIs de Mongo en `sanitizeOutput` |
-| Skill que se sale de su rol | Fachada de memoria por permisos, timeout, sin acceso a DB |
-| Robo de tokens de admin | Cookies httpOnly + SameSite Strict, JWT de 15 min, refresh rotado, BFF con allowlist de rutas |
-| CSRF en admin | SameSite Strict + header `x-requested-with` obligatorio en métodos que mutan |
-| Fuerza bruta | 5 logins/min/IP, scrypt, comparación en tiempo constante (también con correo inexistente) |
-| Abuso del chat | 30 req/min/IP (Redis en prod), body ≤ 32 KB, entrada ≤ 4000 caracteres |
-| Configuración rota desde el admin | Zod + validación semántica, borrador antes de activar, rollback |
+}dación semántica, borrador antes de activar, rollback |
 | Entrada hostil hacia los motores (JSON enorme, anidado, NaN/Inf, bytes basura) | Límites de tamaño/profundidad/cantidad, parser estricto, `noexcept`, fuzzing + sanitizers (C++), Hypothesis (Python) |
 | Motor colgado o caído | Timeout por solicitud + kill/reinicio (C++), circuit breaker, failover entre motores |
 | Motor comprometido o defectuoso devuelve datos raros | Validación Zod de cada resultado antes de llegar a una skill |
