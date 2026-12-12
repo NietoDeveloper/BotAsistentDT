@@ -10,12 +10,7 @@ apps/api  (Fastify: seguridad perimetral, auth, validación)
         ▼
 packages/core
   Orchestrator ─┬─ Guardrails (entradlimial 0.6
-  run(ctx): Promise<{ reply?: string; modelContext?: string }>;
-}dación semántica, borrador antes de activar, rollback |
-| Entrada hostil hacia los motores (JSON enorme, anidado, NaN/Inf, bytes basura) | Límites de tamaño/profundidad/cantidad, parser estricto, `noexcept`, fuzzing + sanitizers (C++), Hypothesis (Python) |
-| Motor colgado o caído | Timeout por solicitud + kill/reinicio (C++), circuit breaker, failover entre motores |
-| Motor comprometido o defectuoso devuelve datos raros | Validación Zod de cada resultado antes de llegar a una skill |
-| Suplantación o replay hacia el motor Python | HMAC-SHA256 con marca de tiempo (±30 s), caché anti-replay acotada, red privada |
+  run(ctx): Promise<{ reply?: string; modelConte
 | Clickjacking del admin / uso indebido del widget | `X-Frame-Options: DENY` en admin; `frame-ancestors` configurable en `/embed` |
 
 ## Motores de cómputo
