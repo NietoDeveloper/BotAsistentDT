@@ -6,8 +6,7 @@ import { API, setSession } from '@/lib/session';
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const target = (await ctx.params).path.join('/');
   if (!/^v1\/admin\/[a-z0-9/_-]+$/i.test(target)) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  if (req.method !== 'GET' && req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-
+  if (req.method !== 'GET' && req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status:
   const jar = await cookies();
   const body = req.method === 'GET' ? undefined : await req.text();
   const call = (token?: string) =>
