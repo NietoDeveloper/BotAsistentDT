@@ -9,12 +9,7 @@ Adapters (web/widget/api · WhatsApp, Telegram = v1.1)
 apps/api  (Fastify: seguridad perimetral, auth, validación)
         ▼
 packages/core
-  Orchestrator ─┬─ Guardrails (entradlimi
-interface Skill {
-  id; name; description; version;
-  permissions: ('memory:read' | 'memory:write' | 'data:read' | 'engine:compute')[];
-  preferredModel?: string;
-  match(input): number;                 // 0..1, umbral 0.6
+  Orchestrator ─┬─ Guardrails (entradlimial 0.6
   run(ctx): Promise<{ reply?: string; modelContext?: string }>;
 }
 ```
