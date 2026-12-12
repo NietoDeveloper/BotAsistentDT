@@ -12,11 +12,6 @@ packages/core
   Orchestrator ─┬─ Guardrails (entrada/salida)
                 ├─ Skills Engine ── packages/skills
                 ├─ Memory (puertos) ── packages/database (Redis + MongoDB)
-                ├─ Personality
-                ├─ Router ── packages/ai (Gemini · Grok · Claude · Mock)
-                └─ ConfigService (draft/active/archived)
-```
-
 | Almacén | Clave / colección | Contenido |
 |---|---|---|
 | Redis | `bot:st:{org}:{user}:{session}` | Turnos recientes (lista, TTL 24 h) |
