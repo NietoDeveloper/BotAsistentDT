@@ -11,4 +11,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const body = req.method === 'GET' ? undefined :
   const call = (token?: string) =>
     fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${token}` 
-  return new NextResponse(await res.teres.s
+  return new NextResponse(await res.
