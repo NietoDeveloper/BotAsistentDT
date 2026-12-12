@@ -4,5 +4,4 @@ import { API, clearSession } from '@/lib/session';
 
 export async function POST(req: NextRequest) {
   if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  const rt = (await cookies()).get('bot_rt')?.value;
-
+  const rt = (await cookies()).get('bot_rt')
