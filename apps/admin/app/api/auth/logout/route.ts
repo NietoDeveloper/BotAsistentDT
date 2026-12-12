@@ -1,5 +1,3 @@
 import { cookies } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { API, clearSession } from '@/lib/session';
-
-export async function POST(req: NextRequest) {
