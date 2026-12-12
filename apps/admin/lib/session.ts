@@ -14,5 +14,4 @@ export async function setSession(t: Tokens) {
 export async function clearSession() {
   const jar = await cookies();
   jar.delete('bot_at');
-  jar.delete({ name: 'bot_rt', path: '/api' });
-}
+
