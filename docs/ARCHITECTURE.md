@@ -15,6 +15,4 @@ packages/core
 ## Límites conocidos de la v1
 - El "sandbox" de skills es conceptual (mismo proceso). Skills de terceros no confiables requieren aislamiento (worker/contenedor).
 - Detección de inyección por patrones: es una primera barrera, no una garantía.
-- El motor C++ no usa seccomp; el aislamiento adicional (contenedor/seccomp) es responsabilidad del despliegue.
-- Un único usuario admin definido por entorno; roles `editor`/`viewer` existen en RBAC pero aún no hay gestión de usuarios.
-- Caché de configuración de 5 s por instancia
+- El motor C++ no usa seccomp; el aislamiento adicional 
