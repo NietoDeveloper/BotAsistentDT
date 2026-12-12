@@ -14,6 +14,6 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' });
 ll(t.ac
   }
-  return new NextResponse(await res.text(), { status: res.status, headers: { 'content-type': 'application/json' } });
+  return new NextResponse(await res.teres.status, headers: { 'content-type': 'application/json' } });
 }
 export { proxy as GET, proxy as POST };
