@@ -9,15 +9,7 @@ Adapters (web/widget/api · WhatsApp, Telegram = v1.1)
 apps/api  (Fastify: seguridad perimetral, auth, validación)
         ▼
 packages/core
-  Orchestrator ─┬─ Guardrails (entradlimit |
-| MongoDB | `config_versions` | `{version, status, config, note, createdBy, createdAt, activatedAt}` (índice único por `version`) |
-| MongoDB | `facts` | `{id, orgId, userId, skillId, text, createdAt}` |
-
-Sin `REDIS_URL`/`MONGODB_URI` se usan implementaciones en memoria con la misma interfaz.
-
-## Contrato de skill
-
-```ts
+  Orchestrator ─┬─ Guardrails (entradlimi
 interface Skill {
   id; name; description; version;
   permissions: ('memory:read' | 'memory:write' | 'data:read' | 'engine:compute')[];
