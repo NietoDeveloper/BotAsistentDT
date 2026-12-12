@@ -17,10 +17,6 @@ packages/core
                 └─ ConfigService (draft/active/archived)
 ```
 
-El código manda: el modelo solo razona y redacta. Decisiones deterministas (qué skill, qué modelo, qué permisos, qué se bloquea) las toma código.
-
-## Datos
-
 | Almacén | Clave / colección | Contenido |
 |---|---|---|
 | Redis | `bot:st:{org}:{user}:{session}` | Turnos recientes (lista, TTL 24 h) |
