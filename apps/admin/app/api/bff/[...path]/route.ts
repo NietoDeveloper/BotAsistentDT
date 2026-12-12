@@ -10,8 +10,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const jar = await cookies();
   const body = req.method === 'GET' ? undefined :
   const call = (token?: string) =>
-    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' });
-ll(t.ac
+    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-typn', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-
   }
   return new NextResponse(await res.teres.status, headers: { 'cn' } });
 }
