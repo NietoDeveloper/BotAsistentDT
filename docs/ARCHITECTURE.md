@@ -9,14 +9,7 @@ Adapters (web/widget/api · WhatsApp, Telegram = v1.1)
 apps/api  (Fastify: seguridad perimetral, auth, validación)
         ▼
 packages/core
-  Orchestrator ─┬─ Guardrails (entrada/salida)
-                ├─ Skills Engine ── packages/skills
-                ├─ Memory (puertos) ── packages/database (Redis + MongoDB)
-| Almacén | Clave / colección | Contenido |
-|---|---|---|
-| Redis | `bot:st:{org}:{user}:{session}` | Turnos recientes (lista, TTL 24 h) |
-| Redis | `bot:kv:rt:{sha256}` | Refresh tokens (7 d, un solo uso) |
-| Redis | `bot:rl:*` | Contadores de rate limit |
+  Orchestrator ─┬─ Guardrails (entradlimit |
 | MongoDB | `config_versions` | `{version, status, config, note, createdBy, createdAt, activatedAt}` (índice único por `version`) |
 | MongoDB | `facts` | `{id, orgId, userId, skillId, text, createdAt}` |
 
