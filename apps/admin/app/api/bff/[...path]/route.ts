@@ -13,7 +13,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const call = (token?: string) =>
     fetch(`${API}/${target}`, { method: req.method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' });
 
-  let res = await call(jar.get('bot_at')?.value);
+  let res = await call(jar.geat')?.value);
   if (res.status === 401) {
     const rt = jar.get('bot_rt')?.value;
     if (rt) {
