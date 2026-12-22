@@ -2,4 +2,4 @@ import { cookies } from 'next/headers';
 
 export const API = process.env.API_URL ?? 'http://localhost:4000';
 const secure = process.env.NODE_E
-  const jar = await cookies()
+  const jar = await c
