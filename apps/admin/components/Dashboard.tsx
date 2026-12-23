@@ -18,7 +18,7 @@ function Login({ onOk }: { onOk: () => void }) {
   const [password, setPassword] = useState('');
   const [err, setErr] = useState('');
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
+
     setErr('');
     const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
     if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados int.' : 'Correo o clave incorrectos.');
