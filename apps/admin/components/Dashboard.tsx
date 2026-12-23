@@ -14,7 +14,7 @@ export default function Dashboard() {
   if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
   return authed ? <Panel outhed(false)} /> : <Login onOk={() => setAuthed(true)} 
 function Login({ o onOk: () => void }) {
-  const [email, setEmail] = useState('');
+  const [email, setEmail]
   const [password, setPassword] = useState('');
   const [err, setErr] = useSe('');
   const submit = async (e: React.FormEve
