@@ -1,1 +1,1 @@
-export class ApiError e
+export class Api
