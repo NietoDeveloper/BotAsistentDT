@@ -110,5 +110,4 @@ function Panel({ onLogout }: { onLogout: () => void }) {
       )}
 
       {tab === 'skills' && (
-        <ul className="mt-5 divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
-    
+        <ul className="mt-5 divide-y divide-ink/10 rounded-xl border border-ink/10 b
