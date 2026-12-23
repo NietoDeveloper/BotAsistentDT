@@ -12,15 +12,21 @@ export default function Dashboard() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   useEffect(() => { call('v1/admin/config/active').then(() => setAuthed(true)).catch(() => setAuthed(false)); }, []);
   if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
-  return authed ? <Panel outhed(false)} /> : <Login onOk={() => setAuthed(true)} 
-function Login({ o onOk: () => void }) {
-  const [em
-  const [password, setPassword
-  const [err, se
-  const submit = async (e: Reac
-    setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
-    if (r.ok) onOk(); elsint.' : orrectos.
-    <main 
+  return authed ? <Panel onLogout={() => setAuthed(false)} /> : <Login onOk={() => setAuthed(true)} />;
+}
+
+function Login({ onOk }: { onOk: () => void }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [err, setErr] = useState('');
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr('');
+    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
+    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Correo o clave incorrectos.');
+  };
+  return (
+    <main className="mx-auto mt-[18vh] w-[min(380px,92vw)]">
       <h1 className="text-2xl font-semibold">Panel del asistente</h1>
       <p className="mt-1 text-slate2">Acceso para administradores.</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
@@ -109,5 +115,17 @@ function Panel({ onLogout }: { onLogout: () => void }) {
         </section>
       )}
 
-      {tab === 'sk
-        <ul className="mt-5 divide-y 
+      {tab === 'skills' && (
+        <ul className="mt-5 divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
+          {skills.map((s) => (
+            <li key={s.id} className="px-4 py-3">
+              <p className="text-sm font-medium">{s.name} <span className="font-normal text-slate2">({s.id} · v{s.version})</span> — {s.enabled ? 'activa' : 'inactiva'}</p>
+              <p className="text-sm text-slate2">{s.description}</p>
+              <p className="mt-1 text-xs text-slate2">Permisos: {s.permissions.length ? s.permissions.join(', ') : 'ninguno'}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
