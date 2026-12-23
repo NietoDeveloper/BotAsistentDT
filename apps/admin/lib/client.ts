@@ -6,7 +6,7 @@ export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body
   const r = await fetch(`/api/bff/${path}`, {
     method,
     headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.string
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new ApiError(r.status, data?.error?.message ?? data?.error ?? 'Error', data?.err
