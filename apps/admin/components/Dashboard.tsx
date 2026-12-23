@@ -115,4 +115,4 @@ function Panel({ onLogout }: { onLogout: () => void }) {
             <li key={s.id} className="px-4 py-3">
               <p className="text-sm font-medium">{s.name} <span className="font-normal text-slate2">({s.id} · v{s.version})</span> — {s.enabled ? 'activa' : 'inactiva'}</p>
               <p className="text-sm text-slate2">{s.description}</p>
-              <p className="mt-1 text-xs text-slate2
+              <p className="mt-1 text
