@@ -9,4 +9,4 @@ export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body
     body: body === undefined ? undefined : JSON.string
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiError
+  if (!r.ok) throw ne
