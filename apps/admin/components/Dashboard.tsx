@@ -17,7 +17,7 @@ function Login({ o onOk: () => void }) {
   const [email, setEmail]
   const [password, setPassword] = useState('');
   const [err, setErr] = useSe('');
-  const submit = async (e: React.FormEve
+  const submit = async (e: Reac
     setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
     if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados int.' : orrectos.
     <main classNam w-[min(380px,92vw)]">
