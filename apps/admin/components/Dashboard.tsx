@@ -21,7 +21,7 @@ function Login({ onOk }: { onOk: () => void }) {
     e.preventDefault();
     setErr('');
     const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
-    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados intentos. Espera un minuto.' : 'Correo o clave incorrectos.');
+    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados int.' : 'Correo o clave incorrectos.');
   };
   return (
     <main className="mx-auto mt-[18vh] w-[min(380px,92vw)]">
