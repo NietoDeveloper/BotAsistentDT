@@ -114,4 +114,4 @@ function Panel({ onLogout }: { onLogout: () => void }) {
           {skills.map((s) => (
             <li key={s.id} className="px-4 py-3">
               <p className="text-sm font-medium">{s.name} pan className="font-normal text-slate2">({s.id} · v{s.version})</span> — {s.enabled ? 'activa' : 'inactiva'}</p>
-              <p className="text-sm text-slate2">{s.descript
+              <p className="text-sm text-slate2"
