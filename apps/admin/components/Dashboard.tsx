@@ -109,5 +109,5 @@ function Panel({ onLogout }: { onLogout: () => void }) {
         </section>
       )}
 
-      {tab === 'skills' && (
+      {tab === 'sk
         <ul className="mt-5 divide-y 
