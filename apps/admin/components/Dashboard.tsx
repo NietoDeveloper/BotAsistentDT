@@ -113,4 +113,4 @@ function Panel({ onLogout }: { onLogout: () => void }) {
         <ul className="mt-5 divide-y divide-ink/10 rounded-xl border border-ink/10 bg-white">
           {skills.map((s) => (
             <li key={s
-              <p classNa
+              <p c
