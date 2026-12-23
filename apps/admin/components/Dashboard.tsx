@@ -16,7 +16,7 @@ export default function Dashboard() {
 function Login({ o onOk: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [err, setErr] = useState('');
+  const [err, setErr] = useSe('');
   const submit = async (e: React.FormEve
     setErr('');
     const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
