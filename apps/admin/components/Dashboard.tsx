@@ -19,9 +19,7 @@ function Login({ o onOk: () => void }) {
   const [err, setErr] = useSe('');
   const submit = async (e: React.FormEve
     setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
-    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados int.' : 'Correo o clave incorrectos.');
-  };
-  return (
+    if (r.ok) onOk(); else setErr(r.status === 429 ? 'Demasiados int.' : 'Correo o clave incorrectos.
     <main classNam w-[min(380px,92vw)]">
       <h1 className="text-2xl font-semibold">Panel del asistente</h1>
       <p className="mt-1 text-slate2">Acceso para administradores.</p>
