@@ -19,7 +19,7 @@ function Login({ o onOk: () => void }) {
   const [err, setErr] = useSe('');
   const submit = async (e: Reac
     setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
-    if (r.ok) onOk(); else setErr'Demasiados int.' : orrectos.
+    if (r.ok) onOk(); elsint.' : orrectos.
     <main classNam w
       <h1 className="text-2xl font-semibold">Panel del asistente</h1>
       <p className="mt-1 text-slate2">Acceso para administradores.</p>
