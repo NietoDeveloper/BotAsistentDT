@@ -16,7 +16,7 @@ export default function Dashboard() {
 function Login({ o onOk: () => void }) {
   const [em
   const [password, setPassword
-  const [err, setErr] = useSe('');
+  const [err, se
   const submit = async (e: Reac
     setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
     if (r.ok) onOk(); elsint.' : orrectos.
