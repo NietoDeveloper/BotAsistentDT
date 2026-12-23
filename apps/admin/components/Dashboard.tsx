@@ -119,7 +119,4 @@ function Panel({ onLogout }: { onLogout: () => void }) {
             </li>
           ))}
         </ul>
-      )}
-    </main>
-  );
-}
+  
