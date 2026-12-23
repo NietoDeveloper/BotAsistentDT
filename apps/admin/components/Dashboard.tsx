@@ -15,7 +15,7 @@ export default function Dashboard() {
   return authed ? <Panel outhed(false)} /> : <Login onOk={() => setAuthed(true)} 
 function Login({ o onOk: () => void }) {
   const [email, setEmail]
-  const [password, setPassword] = useState('');
+  const [password, setPassword
   const [err, setErr] = useSe('');
   const submit = async (e: Reac
     setErr('')od: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' }, body: JSON.stringify({ email, password }) });
