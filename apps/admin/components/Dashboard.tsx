@@ -13,7 +13,7 @@ export default function Dashboard() {
   useEffect(() => { call('v1/admin/config/active').then(() => setAuthed(true)).catch(() => setAuthed(false)); }, []);
   if (authed === null) return <p className="p-10 text-slate2">Cargando…</p>;
   return authed ? <Panel onLogout={() => setAuthed(false)} /> : <Login onOk={() => setAuthed(true)} 
-function Login({ onOk }: { onOk: () => void }) {
+function Login({ o onOk: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [err, setErr] = useState('');
