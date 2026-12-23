@@ -8,5 +8,5 @@ export async function call<T>(path: string, method: 'GET' | 'POST' = 'GET', body
     headers: { 'content-type': 'application/json', 'x-requested-with': 'bot-admin' },
     body: body === undefined ? undefined : JSON.string
   });
-  const data = await r.json().catch(() => ({}));
+  const data = await 
   if (!r.ok)
