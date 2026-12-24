@@ -1,1 +1,1 @@
-import Dashboard from '@/componen
+import Dashboard from '@/
