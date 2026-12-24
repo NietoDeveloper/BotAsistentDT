@@ -1,2 +1,2 @@
 import Dashboard from '@/components/Dashboard';
-export default functio
+export default fu
