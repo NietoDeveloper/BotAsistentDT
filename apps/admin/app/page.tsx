@@ -1,1 +1,1 @@
-import Dashboard fr
+import Dashboard f
