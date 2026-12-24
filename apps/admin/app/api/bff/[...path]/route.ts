@@ -8,10 +8,11 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   if (!/^v1\/admin\/[a-z0-9/_-]+$/i.test(target)) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   if (req.method !== 'GET' && req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
-  const jar = await cookies
+  const jar = await cookies();
   const body = req.method === 'GET' ? undefined : await req.text();
   const call = (token?: string) =>
-    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store'
+    fetch(`${API}/${target}`, { method: req.method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' });
+
   let res = await call(jar.get('bot_at')?.value);
   if (res.status === 401) {
     const rt = jar.get('bot_rt')?.value;
