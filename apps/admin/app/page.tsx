@@ -1,1 +1,1 @@
-import Dashboard from '@/component
+import Dashboard from '@/componen
