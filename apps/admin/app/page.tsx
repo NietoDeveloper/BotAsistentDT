@@ -1,2 +1,2 @@
 import Dashboard from '@/components/Dashboard';
-export default function Pag
+export default function Pa
