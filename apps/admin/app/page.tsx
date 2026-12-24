@@ -1,1 +1,1 @@
-import Dashboard from '@/
+import Dashboard fr
