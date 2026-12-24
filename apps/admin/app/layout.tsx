@@ -1,1 +1,1 @@
-import type { Metadata } from '
+import type { Metadata } f
