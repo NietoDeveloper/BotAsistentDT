@@ -1,2 +1,1 @@
-import Dashboard from '@/components/Dashboard';
-expor
+import Dashboard from '@/components/Dashboard
