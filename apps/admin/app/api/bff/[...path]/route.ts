@@ -1,2 +1,1 @@
-import { cookies } from 'next/headers';
-i
+import { cookies } from 'next/h
