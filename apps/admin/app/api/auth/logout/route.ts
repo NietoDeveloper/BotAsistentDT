@@ -3,6 +3,6 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { API, clearSession } from '@/lib/session';
 
 export async function POST(req: NextRequest) {
-  if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+  if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ ertus: 403 });
   const rt = (await cookies()).get('bot_rt')?.value;
   if (rt) await fetch(`${API}/v1/auth/logout`, { method: 'POST', headers: { 'content-ty
