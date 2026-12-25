@@ -16,6 +16,6 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
 
       const r = await fetch(`${APauth/re, { method: 'POST', headers:-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r.ok) { const t = await r.json(); wait setSession(t); res = await call(t.accessToken); 
-  return new NextResponse(await res.text(), {s: res.statusnt-type': 'applicatio
+  return new NextResponse(await res.text(), {s: res.statusnt-pplicatio
 }
 export { proxy as GET, 
