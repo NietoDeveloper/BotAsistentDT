@@ -5,4 +5,4 @@ import { API, clearSession } from '@/lib/session';
 export async function POST(req: NextRequest) {
   if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ ertus: 403 });
   const rt = (await cookies()
-  if (rt) await fetch(`${API}/v1/auth/logout`, { method: 'POST
+  if (rt) await fetch(`${API}/v1/auth/logout`, 
