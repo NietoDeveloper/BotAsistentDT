@@ -5,4 +5,4 @@ import { API, setSession } from '@/lib/session';
 /** BFF: reenvía SOLO /v1/admin/* a la API, agrega el Bearer desde la cookie y renueva el token si expiró. */
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const target = (await ctx.params).path.join('/');
-  if (!/^v1\/admin\/[a-z0-9/_-]+$/i.test(target)) return NextResponse.json({ error: 'forbidden'
+  if (!/^v1\/admin\/[a-z0-9/_-]+$/i.test(target)) return NextResponse.json({ error: 'forbid
