@@ -9,7 +9,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   if (req.method !== 'GET' && req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 40
   const body = req.method === 'GET' ? undefined : await req.text();
   const call = (token?: string) =>
-    fetch(`${API}/${target}`, { method: req.meth headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' }
-  let res = await call(jar.get('bot_at')?.
-      const r = await fetch(`${APauth/re, { method: 'POST', headers:-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
-      if (r
+    fetch(`${API}/${target}`, { method: req.m
