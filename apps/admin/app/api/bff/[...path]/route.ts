@@ -15,4 +15,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     const rt = jar.get('bot_rt')?.v
 
       const r = await fetch(`${APauth/re, { method: 'POST', headers:-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
-      if (r.ok) { const t = awa
+      if (r.ok) { c
