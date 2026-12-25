@@ -4,5 +4,4 @@ import { API, setSession } from '@/lib/session';
 
 /** BFF: reenvía SOLO /v1/admin/* a la API, agrega el Bearer desde la cookie y renueva el token si expiró. */
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
-  const target = (await ctx.params).path.
-  if (!/^v1\/admi
+  const target = (await ctx.params).pat
