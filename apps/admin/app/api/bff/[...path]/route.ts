@@ -18,4 +18,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
       if (r.ok) { const t = await r.json(); wait setSession(t); res = await call(t.accessToken); 
   return new NextResponse(await res.text(), {s: res.statusnt-type': 'applicatio
 }
-export { proxy as GET, proxy 
+export { proxy as GET, 
