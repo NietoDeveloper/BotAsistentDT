@@ -10,9 +10,6 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const body = req.method === 'GET' ? undefined : await req.text();
   const call = (token?: string) =>
     fetch(`${API}/${target}`, { method: req.meth headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body, cache: 'no-store' }
-  let res = await call(jar.get('bot_at')?.value);
-  if (res.status === 4
-    const rt = jar.get('bot_rt')?.v
-
+  let res = await call(jar.get('bot_at')?.
       const r = await fetch(`${APauth/re, { method: 'POST', headers:-type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }), cache: 'no-store' });
       if (r
