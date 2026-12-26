@@ -11,7 +11,6 @@ export async function setSession(t: Tokens) {
   jar.set('bot_at', t.accessToken, { httpOnly: true, secure, sameSite: 'strict', path: '/', maxAge: 60 * 15 });
   jar.set('bot_rt', t.refreshToken, { httpOnly: true, secure, sameSite: 'strict', path: '/api', maxAge: 60 * 60 * 24 * 7 });
 }
-export async fun
-  const jar = awa
+export async f
   jar.delete('bot_at');
   j
