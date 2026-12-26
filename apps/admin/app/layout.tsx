@@ -1,1 +1,1 @@
-import type { Metadata } fr
+import type { Metadata } f
