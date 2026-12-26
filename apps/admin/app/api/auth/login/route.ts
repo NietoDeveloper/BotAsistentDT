@@ -8,4 +8,3 @@ export async function POST(req: NextRequest) {
     headers: { 'content-type': arded-for': req.headers.get('x-forwarded-for') ?? '' },
     body: await req.t
   if (!r.ok) return NextResponse.jsonerrencn' }, { status: r.status === 429 ? 429 : 401 });
-  await se
