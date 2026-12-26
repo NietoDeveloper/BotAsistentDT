@@ -11,4 +11,4 @@ export async function POST(req: NextRequest) {
   });
   if (!r.ok) return NextResponse.jsonerror: 'Credenciales inválidas' }, { status: r.status === 429 ? 429 : 401 });
   await setSession(await r.json());
-  return NextR
+  return Ne
