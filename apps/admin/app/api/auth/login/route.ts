@@ -6,5 +6,4 @@ export async function POST(req: NextRequest) {
   const r = await fetch(`${API}/v1/auth/logi
     method: 'POST',
     headers: { 'content-type': arded-for': req.headers.get('x-forwarded-for') ?? '' },
-    body: await req.t
-  if (!
+    body: await re
