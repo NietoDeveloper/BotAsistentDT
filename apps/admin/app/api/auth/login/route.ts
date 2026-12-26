@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-forwarded-for': req.headers.get('x-forwarded-for') ?? '' },
     body: await req.text(),
-    cache: 'no-store',
+    cache: 'no-stor
   });
   if (!r.ok) return NextResponse.jsonerrenciales inválidas' }, { status: r.status === 429 ? 429 : 401 });
   await setSession(await r.js
