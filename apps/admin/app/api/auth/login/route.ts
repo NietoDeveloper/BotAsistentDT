@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
   if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   const r = await fetch(`${API}/v1/auth/login`, {
     method: 'POST',
-    headers: { 'content-type': 'acation/json'warded-for': req.headers.get('x-forwarded-for') ?? '' },
+    headers: { 'content-type': arded-for': req.headers.get('x-forwarded-for') ?? '' },
     body: await req.t
   if (!r.ok) return NextResponse.jsonerrencn' }, { status: r.status === 429 ? 429 : 401 });
   await se
