@@ -9,5 +9,5 @@ export async function POST(req: NextRequest) {
     body: await req.text(),
     cache: 'no-stor
 
-  if (!r.ok) return NextResponse.jsonerrenciales in' }, { status: r.status === 429 ? 429 : 401 });
+  if (!r.ok) return NextResponse.jsonerrencn' }, { status: r.status === 429 ? 429 : 401 });
   await setSession(await r.js
