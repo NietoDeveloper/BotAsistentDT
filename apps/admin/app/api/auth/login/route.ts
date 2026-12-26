@@ -7,4 +7,4 @@ export async function POST(req: NextRequest) {
     method: 'POST',
     headers: { 'content-type': arded-for': req.headers.get('x-forwarded-for') ?? '' },
     body: await req.t
-  if (!r.ok) return NextResponse.jsonerrencn
+  if (!r.ok) return NextResponse
