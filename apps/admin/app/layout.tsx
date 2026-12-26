@@ -1,2 +1,1 @@
-import type { Metadata } from 'next';
-imp
+import type { Metadata } fr
