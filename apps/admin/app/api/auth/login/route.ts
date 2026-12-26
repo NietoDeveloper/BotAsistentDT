@@ -3,6 +3,5 @@ import { API, setSession } from '@/lib/session';
 
 export async function POST(req: NextRequest) {
   if (req.headers.get('x-requested-with') !== 'bot-admin') return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  const r = await fetch(`${API}/v1/auth/logi
-    method: '
+  const r = await fetch(`${API}/v1/
     headers: { 'content-type': arded-for': req.head
