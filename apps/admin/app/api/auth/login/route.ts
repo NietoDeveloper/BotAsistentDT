@@ -8,6 +8,6 @@ export async function POST(req: NextRequest) {
     headers: { 'content-type': 'acation/json', 'x-forwarded-for': req.headers.get('x-forwarded-for') ?? '' },
     body: await req.text(),
     cache: 'no-stor
-  });
+
   if (!r.ok) return NextResponse.jsonerrenciales in' }, { status: r.status === 429 ? 429 : 401 });
   await setSession(await r.js
