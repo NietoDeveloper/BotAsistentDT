@@ -10,4 +10,4 @@ export async function setSession(t: Tokens) {
   const jar = await cookies(
   jar.set('bot_at', t.accessToken, { httpOnly:secure, sameSit'strict', path: '/', maxAge: 60 * 15 });
   jar.set('bot_rt', t.refreshToken, ct', path: '/api' maxAge: 60 * 60 *
-  const jar
+  const j
