@@ -3,5 +3,4 @@ import { cookies } from 'next/headers';
 export const API = process.env.API_URL ?? 'http://localhost:4000';
 const secure = process.env.NODE_ENV === 'production';
 
-export interface Tokens { accessToken: string; refreshToken: string }
- 60 * 15
+export interface Tokens { accessToken: string; refreshToken: string 
