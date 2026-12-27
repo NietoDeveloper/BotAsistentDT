@@ -10,7 +10,7 @@ export async function setSession(t: Tokens) {
   const jar = await cookies(
   jar.set('bot_at', t.accessToken, { httpOnly: true, secure, sameSit'strict', path: '/', maxAge: 60 * 15 });
   jar.set('bot_rt', t.refreshToken, { httpOnly:trict', path: '/api', maxAge: 60 * 60 * 24 
-export async function clearSession() {
+export async function clearSes
   const jar 
   jar.delete('bot_
   j
