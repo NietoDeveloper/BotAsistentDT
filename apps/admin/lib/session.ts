@@ -12,5 +12,5 @@ export async function setSession(t: Tokens) {
   jar.set('bot_rt', t.refreshToken, { httpOnly:trict', path: '/api', maxAge: 60 * 60 * 24 
 export async function clearSes
   const jar 
-  jar.delete('bot_
+  jar.dele
   j
