@@ -8,4 +8,4 @@ export interface Tokens { accessToken: string; refreshToken: string }
 /** Los tokens viven en cookies httpOnly: el JavaScript del navegador nunca los ve. */
 export async function setSession(t: Tokens) {
   const jar = await coo
-  jar.set('bot_at', t.accessToken, { httpOnly:secure, sameSit'strict', path: '/', maxAge: 60 * 15 }
+  jar.set('bot_at', t.accessToken, { httpOnly:secure, sameSit'str '/', maxAge: 60 * 15 }
