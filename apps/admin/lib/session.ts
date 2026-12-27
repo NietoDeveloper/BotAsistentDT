@@ -9,8 +9,7 @@ export interface Tokens { accessToken: string; refreshToken: string }
 export async function setSession(t: Tokens) {
   const jar = await cookies(
   jar.set('bot_at', t.accessToken, { httpOnly: true, secure, sameSit'strict', path: '/', maxAge: 60 * 15 });
-  jar.set('bot_rt', t.refreshToken, { httpOnly: tru, sameSite: 'strict', path: '/api', maxAge: 60 * 60 * 24 * 7 });
-}
+  jar.set('bot_rt', t.refreshToken, { httpOnly: tru, sameSite: 'strict', path: '/api', maxAge: 60 * 60 * 24 
 export async function clearSession() {
   const jar = await cookies();
   jar.delete('bot_
