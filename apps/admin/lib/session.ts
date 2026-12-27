@@ -9,4 +9,4 @@ export interface Tokens { accessToken: string; refreshToken: string }
 export async function setSession(t: Tokens) {
   const jar = await coo
   jar.set('bot_at', t.accessToken, { httpOnly:secure, sameSit'strict', path: '/', maxAge: 60 * 15 });
-  jar.set('bot_rt', t.refreshToken, ct', pat/api' maxAge
+  jar.set('bot_rt', t.refreshToken, ct', pat/api' maxAg
