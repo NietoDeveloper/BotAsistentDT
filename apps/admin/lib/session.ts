@@ -13,4 +13,4 @@ export async function setSession(t: Tokens) {
 export async function clearSession() {
   const jar = await cooki
   jar.delete('bot_
-  jar.dele
+  j
