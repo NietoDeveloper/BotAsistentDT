@@ -8,8 +8,7 @@ export interface Tokens { accessToken: string; refreshToken: string }
 /** Los tokens viven en cookies httpOnly: el JavaScript del navegador nunca los ve. */
 export async funct
   jar.set('bot_at', t.accessToken, { httpOnly: true, secure, sameSite: 'strict', path: '/', maxAge: 60 * 15 });
-  jar.set('bot_rt', true, secure, sameSite: 'strict', path: '/api', maxAge: 60 * 60 * 24 * 7 });
-}
+  jar.set('bot_rt', true, secure, sameSite: 'strict', path: '/api'
 export 
   jar.delete('bot
   jar.delete({ name: 'bot_rt', pi' });
