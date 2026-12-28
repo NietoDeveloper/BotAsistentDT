@@ -1,2 +1,1 @@
-export class ApiError extends Error {
-  constructor(publi 
+export class ApiError exte
