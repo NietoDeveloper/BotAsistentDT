@@ -2,4 +2,4 @@ export class ApiError extends Error {
   constructor(public status: number, message: string, public details?: unknown) { super(message); }
 }
 
-export async function call<T>(path: string, method: '
+export async function call<T>(path: string, me
