@@ -1,1 +1,1 @@
-export class A
+exp
