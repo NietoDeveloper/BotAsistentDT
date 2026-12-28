@@ -11,5 +11,5 @@ export async funct
   jar.set('bot_rt', true, secure, sameSite: 'strict', path: '/api'
 export 
   jar.delete('bot
-  jar.delete({ name: 'bot_rt', pi' });
+  jar.delete({
 }
