@@ -1,2 +1,2 @@
 export class ApiError extends Error {
-  constructor(public status: number, message: string, public details?: u
+  constructor(public status: number, message: st
